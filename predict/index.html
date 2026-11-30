@@ -108,6 +108,15 @@ section{max-width:1080px;margin:0 auto;padding:56px 16px}
 .pd.b{background:linear-gradient(180deg,#f4a46b,#8a4a1f);color:#2b1205;min-height:104px}
 .pd select{width:100%;margin-top:8px;border:0;border-radius:8px;padding:9px 4px;font-weight:700;font-size:13px;font-family:inherit;background:#ffffffe6;color:#111;cursor:pointer}
 .pd select.empty{color:#777}
+.rnd{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
+.rnd button{border:2px dashed #ffc83d99;background:#ffc83d14;color:#ffd76b;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s,background .15s}
+.rnd button:hover{background:#ffc83d26;transform:translateY(-1px)}
+.rnd button span{display:inline-block}
+.rnd button.spin span{animation:dice .5s ease-out}
+@keyframes dice{to{transform:rotate(720deg)}}
+.rnd small{color:#aab3d6;font-size:12px}
+.pk.flash{animation:flash .5s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px #ffc83d}100%{box-shadow:0 0 0 0 transparent}}
 .pk{position:relative;margin-top:8px;min-height:40px;padding:6px 16px 6px 6px;border-radius:8px;background:#ffffffe6;color:#111;font-weight:700;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;overflow-wrap:break-word;word-break:keep-all}
 .pk:after{content:"";position:absolute;right:6px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:#555}
 .pk.empty{color:#777}
@@ -130,6 +139,20 @@ section{max-width:1080px;margin:0 auto;padding:56px 16px}
 @media(max-width:480px){.trow{grid-template-columns:54px 1fr;gap:4px}.trow b{grid-row:span 3}.trow span{text-align:left;padding:5px 8px}}
 .trow span:nth-of-type(1){box-shadow:inset 0 -3px 0 var(--gold)}
 .ticket .btn{width:100%;margin-top:14px;text-align:center}
+.tbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.tbtns .btn{padding:15px 8px;min-width:0;font-size:16px}
+.ticket{max-height:calc(100vh - 32px);overflow:auto}
+.agree{display:flex;gap:10px;align-items:flex-start;max-width:560px;margin:4px auto 10px;padding:12px 14px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1f;cursor:pointer;text-align:left;font-size:13.5px;font-weight:700;line-height:1.4}
+.agree input{width:20px;height:20px;flex:none;margin:0;accent-color:#ffc83d;cursor:pointer}
+.agree.need{border-color:#ff7a8a;box-shadow:0 0 0 2px #ff7a8a55}
+.terms{max-width:560px;margin:0 auto 6px;text-align:left;font-size:12.5px;color:var(--mute)}
+.terms summary{cursor:pointer;font-weight:700;color:#cfd6f5;padding:4px 2px}
+.terms ul{margin:6px 0 4px;padding-left:18px;line-height:1.55}
+.ticket .btn.ghost{background:transparent;color:#e8ecff;border:2px solid #ffffff40;box-shadow:none}
+.ticket .btn:disabled{opacity:.6;cursor:wait}
+#tkmsg.warn{color:#ffb74d;opacity:1!important;font-size:13.5px;font-weight:800}
+.terr{color:#ff7a8a;text-align:center;font-size:13px;font-weight:700;min-height:0;margin-top:8px}
+.ticket.confirm #tclose,.ticket:not(.confirm) #tbtns{display:none}
 
 /* ---------- REWARDS / FOOT ---------- */
 .rwdsec{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -190,12 +213,14 @@ footer{text-align:center;color:#6b7699;font-size:12px;padding:30px 16px 60px;lin
    <div class="fld"><label data-t="uid"></label><input id="uid" inputmode="numeric" maxlength="12" placeholder="e.g. 12345678901"></div>
    <div class="fld"><label data-t="nick"></label><input id="nick" maxlength="20"></div>
   </div>
+  <div class="rnd"><button type="button" id="rnd"><span>🎲</span> <b data-t="rnd"></b></button><small data-t="rndD"></small></div>
   <div class="regions" id="regions"></div>
   <div class="submit">
+   <details class="terms"><summary data-t="termsT"></summary><ul data-t="termsB"></ul></details>
+   <label class="agree" id="agreebox"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
    <div class="err" id="err"></div>
    <button class="btn" id="go" data-t="submit"></button>
    <div class="note" data-t="note"></div>
-   <div class="note" data-t="privacy" style="opacity:.75;margin-top:6px"></div>
   </div>
  </div>
 </section>
@@ -212,8 +237,10 @@ footer{text-align:center;color:#6b7699;font-size:12px;padding:30px 16px 60px;lin
 <footer data-t="foot"></footer>
 
 <div class="modal" id="modal"><div class="ticket">
- <h3 data-t="tkT"></h3><div class="tid" id="tid"></div><div class="tid" id="tkmsg" style="opacity:.8"></div>
+ <h3 id="tkh"></h3><div class="tid" id="tid"></div><div class="tid" id="tkmsg" style="opacity:.8"></div>
  <div id="trows"></div>
+ <div class="terr" id="terr"></div>
+ <div class="tbtns" id="tbtns"><button class="btn ghost" id="tedit" data-t="cfEdit"></button><button class="btn" id="tsend" data-t="cfSend"></button></div>
  <button class="btn" id="tclose" data-t="tkOk"></button>
 </div></div>
 
@@ -225,48 +252,48 @@ const API="https://script.google.com/macros/s/AKfycbxJgC9YeJ0-hgaEQq791uJccyMjm8
 let TEAMS={asia:[],eu:[],na:[]},DEADLINE="";
 const SLOTS=8;
 const T={
- en:{saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
+ en:{termsT:"Collection and use of personal information (required)",termsB:"<li>Collected: UID, in-game nickname, your picks, submission time, language setting</li><li>Purpose: used only to confirm entries and send rewards for this event. Never used for marketing or any other purpose.</li><li>Retention: deleted after event rewards have been sent.</li><li>You may decline, but you cannot take part in the event without agreeing.</li>",agree:"I agree to the collection and use of my information for this event (required)",e5:"Please agree to the collection and use of your information.",cfT:"Submit these picks?",cfD:"⚠ Once submitted, your picks cannot be changed.",dup:"This UID has already entered. Each UID can enter only once.",cfEdit:"Edit",cfSend:"Submit",rnd:"Random Picks",rndD:"Not sure? Fill all 9 at random, then change any you like.",saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
   fRegions:"REGIONS",fPicks:"PICKS",fEntry:"ENTRY",fFree:"REWARDS",rsub:"Pick 1st · 2nd · 3rd",
   howT:"How to <span>Play</span>",howD:"One entry. Three regions. Nine picks.",
   r1b:"Pick the podium",r1p:"Choose 1st, 2nd and 3rd for ASIA, EU and NA, all at once.",
   r2b:"Champion Sweep",r2p:"Call the champion of all three regions to receive 25,000 Coins.",
   r3b:"Perfect Podium",r3p:"Call 1st, 2nd and 3rd in the exact order in all three regions to receive 100 Points.",
-  r4b:"One entry per UID",r4p:"Picks close when the first match starts. Only your last submission counts.",
+  r4b:"One entry per UID",r4p:"Each UID can submit once. Picks cannot be changed after submission, and entries close when the first match starts.",
   hot:"TOP REWARD",
   entT:"Your <span>Picks</span>",entD:"Enter your UID and in-game nickname, then fill every podium.",
-  uid:"UID",nick:"IN-GAME NICKNAME",submit:"Submit My Picks",note:"You can come back and change your picks until they close. Only your last submission counts.",
+  uid:"UID",nick:"IN-GAME NICKNAME",submit:"Submit My Picks",note:"One entry per UID. Picks cannot be changed after you submit.",
   prT:"<span>Rewards</span>",prD:"Rewards are sent by in-game mail after the championship.",
   p1b:"Champion Sweep",p1p:"All three regional champions called correctly.",p1v:"25,000 Coins",
   p2b:"Perfect Podium",p2p:"1st, 2nd and 3rd called in the exact order in all three regions.",p2v:"100 Points",
   tkT:"Picks Saved!",tkOk:"Close",slot:"Team",tbaT:"TBA",choose:"Select",
   e1:"Please enter a valid UID (numbers only).",e2:"Please enter your in-game nickname.",e3:"Fill all 9 podium spots.",e4:"Each team can appear only once per region.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>No purchase needed · One entry per UID"},
- ko:{saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
+ ko:{termsT:"개인정보 수집·이용 안내 (필수)",termsB:"<li>수집 항목: UID, 인게임 닉네임, 예측 내용, 제출 시각, 언어 설정</li><li>이용 목적: 이 이벤트의 참여 확인과 보상 지급에만 사용하며, 마케팅 등 다른 목적으로는 사용하지 않습니다.</li><li>보유 기간: 이벤트 보상 지급 완료 후 파기합니다.</li><li>동의를 거부할 수 있으나, 거부하면 이벤트에 참여할 수 없습니다.</li>",agree:"이벤트 참여를 위한 개인정보 수집·이용에 동의합니다 (필수)",e5:"개인정보 수집·이용에 동의해 주세요.",cfT:"이대로 제출할까요?",cfD:"⚠ 제출 후에는 예측을 수정할 수 없습니다.",dup:"이미 참여한 UID입니다. UID당 1회만 참여할 수 있습니다.",cfEdit:"수정하기",cfSend:"제출하기",rnd:"랜덤 선택",rndD:"고민되면 아홉 칸을 무작위로 채운 뒤 원하는 칸만 바꿔 보세요.",saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
   fRegions:"지역",fPicks:"예측 칸",fEntry:"참여 횟수",fFree:"보상 종류",rsub:"1위 · 2위 · 3위 선택",
   howT:"참여 <span>방법</span>",howD:"한 번 참여로 세 지역, 아홉 칸을 예측합니다.",
   r1b:"시상대 예측",r1p:"ASIA · EU · NA의 1위 · 2위 · 3위를 한 번에 선택합니다.",
   r2b:"우승팀 전부 적중",r2p:"세 지역의 우승팀을 모두 맞히면 25,000코인을 획득할 수 있습니다.",
   r3b:"시상대 완전 적중",r3p:"세 지역의 1 · 2 · 3위를 순서까지 모두 맞히면 100포인트를 획득할 수 있습니다.",
-  r4b:"UID당 1회 참여",r4p:"첫 경기가 시작되면 예측이 마감되며, 마지막 제출만 인정됩니다.",
+  r4b:"UID당 1회 참여",r4p:"UID당 한 번만 제출할 수 있으며, 제출 후에는 수정할 수 없습니다. 첫 경기가 시작되면 예측이 마감됩니다.",
   hot:"최고 보상",
   entT:"나의 <span>예측</span>",entD:"UID와 인게임 닉네임을 입력하고 모든 시상대를 채워 주세요.",
-  uid:"UID",nick:"인게임 닉네임",submit:"예측 제출하기",note:"마감 전까지 다시 들어와 수정할 수 있으며, 마지막 제출만 인정됩니다.",
+  uid:"UID",nick:"인게임 닉네임",submit:"예측 제출하기",note:"UID당 1회만 참여할 수 있으며, 제출 후에는 수정할 수 없습니다.",
   prT:"<span>보상</span>",prD:"보상은 대회 종료 후 인게임 우편으로 지급됩니다.",
   p1b:"우승팀 전부 적중",p1p:"세 지역의 우승팀을 모두 맞힌 경우",p1v:"25,000코인",
   p2b:"시상대 완전 적중",p2p:"세 지역의 1 · 2 · 3위를 순서까지 모두 맞힌 경우",p2v:"100포인트",
   tkT:"예측 저장 완료!",tkOk:"닫기",slot:"팀",tbaT:"추후 공개",choose:"선택",
   e1:"UID를 정확히 입력해 주세요(숫자만).",e2:"인게임 닉네임을 입력해 주세요.",e3:"아홉 칸을 모두 채워 주세요.",e4:"한 지역에서 같은 팀은 한 번만 고를 수 있습니다.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>구매 없이 참여 · UID당 1회"},
- ja:{saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
+ ja:{termsT:"個人情報の収集・利用について（必須）",termsB:"<li>収集項目：UID、ゲーム内ニックネーム、予想内容、送信日時、言語設定</li><li>利用目的：本イベントの参加確認と報酬送付にのみ使用し、マーケティングなど他の目的には使用しません。</li><li>保存期間：イベント報酬の送付完了後に破棄します。</li><li>同意を拒否することもできますが、その場合イベントには参加できません。</li>",agree:"イベント参加のための個人情報の収集・利用に同意します（必須）",e5:"個人情報の収集・利用に同意してください。",cfT:"この内容で送信しますか?",cfD:"⚠ 送信後は予想を変更できません。",dup:"このUIDはすでに参加済みです。UIDごとに1回のみ参加できます。",cfEdit:"修正する",cfSend:"送信する",rnd:"ランダム選択",rndD:"迷ったら9枠をランダムで埋めて、好きな枠だけ変えてみましょう。",saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
   fRegions:"地域",fPicks:"予想枠",fEntry:"参加回数",fFree:"報酬の種類",rsub:"1位 · 2位 · 3位を選択",
   howT:"参加<span>方法</span>",howD:"1回の参加で3地域、9枠を予想します。",
   r1b:"表彰台を予想",r1p:"ASIA · EU · NA の1位 · 2位 · 3位をまとめて選びます。",
   r2b:"優勝チーム全的中",r2p:"3地域すべての優勝チームを当てると、25,000コインを獲得できます。",
   r3b:"表彰台完全的中",r3p:"3地域すべての1 · 2 · 3位を順位どおりに当てると、100ポイントを獲得できます。",
-  r4b:"UIDごとに1回",r4p:"最初の試合開始で予想は締め切られ、最後の送信のみ有効です。",
+  r4b:"UIDごとに1回",r4p:"UIDごとに1回のみ送信でき、送信後は変更できません。最初の試合開始で予想は締め切られます。",
   hot:"最高報酬",
   entT:"あなたの<span>予想</span>",entD:"UIDとゲーム内ニックネームを入力し、すべての表彰台を埋めてください。",
-  uid:"UID",nick:"ゲーム内ニックネーム",submit:"予想を送信",note:"締切までは何度でも変更でき、最後の送信のみ有効です。",
+  uid:"UID",nick:"ゲーム内ニックネーム",submit:"予想を送信",note:"UIDごとに1回のみ参加でき、送信後は変更できません。",
   prT:"<span>報酬</span>",prD:"報酬は大会終了後、ゲーム内メールで送られます。",
   p1b:"優勝チーム全的中",p1p:"3地域すべての優勝チームを当てた場合",p1v:"25,000コイン",
   p2b:"表彰台完全的中",p2p:"3地域すべての1 · 2 · 3位を順位どおりに当てた場合",p2v:"100ポイント",
@@ -321,20 +348,38 @@ document.getElementById("go").onclick=()=>{
  if(!/^\d{6,12}$/.test(uid))return err.textContent=T[L].e1;
  if(!nick)return err.textContent=T[L].e2;
  if(n<9)return err.textContent=T[L].e3;
+ const ag=document.getElementById("agree");document.getElementById("agreebox").classList.toggle("need",!ag.checked);
+ if(!ag.checked)return err.textContent=T[L].e5;
  err.textContent="";
  if(!API)return err.textContent=T[L].soon;
  if(DEADLINE&&new Date()>new Date(DEADLINE))return err.textContent=T[L].closed;
- const btn=document.getElementById("go"),body={uid,nick,lang:L,picks:{}};
+ PENDING={uid,nick,picks};
+ const tk=document.querySelector(".ticket");tk.classList.add("confirm");
+ document.getElementById("tkh").textContent=T[L].cfT;
+ document.getElementById("tkmsg").textContent=T[L].cfD;document.getElementById("tkmsg").classList.add("warn");
+ document.getElementById("terr").textContent="";
+ fillTicket(uid,nick,picks);
+ document.getElementById("modal").classList.add("on");
+};
+let PENDING=null;
+function fillTicket(uid,nick,picks){
+ document.getElementById("tid").textContent=`UID ${uid} · ${nick}`;
+ document.getElementById("trows").innerHTML=REGIONS.map(r=>`<div class="trow"><b>${r.name}</b>${[1,2,3].map(k=>`<span>${k}. ${esc(labelOf(r.id,picks[r.id+"-"+k]))}</span>`).join("")}</div>`).join("");
+}
+document.getElementById("tedit").onclick=()=>document.getElementById("modal").classList.remove("on");
+document.getElementById("tsend").onclick=()=>{
+ if(!PENDING)return;const {uid,nick,picks}=PENDING,terr=document.getElementById("terr");
+ const btn=document.getElementById("tsend"),edit=document.getElementById("tedit"),body={uid,nick,lang:L,consent:true,picks:{}};
  REGIONS.forEach(r=>body.picks[r.id]=[1,2,3].map(k=>picks[r.id+"-"+k]));
- btn.disabled=true;btn.textContent=T[L].saving;
+ btn.disabled=edit.disabled=true;btn.textContent=T[L].saving;terr.textContent="";
  fetch(API,{method:"POST",body:JSON.stringify(body)}).then(x=>x.json()).then(res=>{
-  if(!res.ok){err.textContent=res.code==="closed"?T[L].closed:res.code==="uid"?T[L].e1:res.code==="nick"?T[L].e2:T[L].fail;return}
+  if(!res.ok){terr.textContent=res.code==="dup"?T[L].dup:res.code==="closed"?T[L].closed:res.code==="uid"?T[L].e1:res.code==="nick"?T[L].e2:T[L].fail;return}
   try{localStorage.setItem("ptp",JSON.stringify({uid,nick,picks}))}catch(e){}
-  document.getElementById("tkmsg").textContent=res.updated?T[L].okUpd:T[L].okNew;
-  document.getElementById("tid").textContent=`UID ${uid} · ${nick}`;
-  document.getElementById("trows").innerHTML=REGIONS.map(r=>`<div class="trow"><b>${r.name}</b>${[1,2,3].map(k=>`<span>${k}. ${esc(labelOf(r.id,picks[r.id+"-"+k]))}</span>`).join("")}</div>`).join("");
-  document.getElementById("modal").classList.add("on");
- }).catch(()=>{err.textContent=T[L].fail}).finally(()=>{btn.disabled=false;btn.textContent=T[L].submit});
+  document.querySelector(".ticket").classList.remove("confirm");
+  document.getElementById("tkh").textContent=T[L].tkT;
+  document.getElementById("tkmsg").textContent=T[L].okNew;document.getElementById("tkmsg").classList.remove("warn");
+  PENDING=null;
+ }).catch(()=>{terr.textContent=T[L].fail}).finally(()=>{btn.disabled=edit.disabled=false;btn.textContent=T[L].cfSend});
 };
 function labelOf(r,v){if(TEAMS[r].length)return v;const i=v.charCodeAt(v.length-1)-65;return `${T[L].slot} ${String.fromCharCode(65+i)}`}
 function showClose(){const c=document.querySelector('[data-t="close"]');if(!c||!DEADLINE)return;
@@ -343,6 +388,17 @@ function loadConfig(){if(!API)return;fetch(API).then(x=>x.json()).then(c=>{
  if(c.teams&&REGIONS.every(r=>c.teams[r.id]&&c.teams[r.id].length>=3))TEAMS=c.teams;
  DEADLINE=c.deadline||"";setLang(L);
 }).catch(()=>{})}
+document.getElementById("agree").onchange=e=>{if(e.target.checked)document.getElementById("agreebox").classList.remove("need")};
+document.getElementById("rnd").onclick=e=>{
+ const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");
+ REGIONS.forEach(r=>{
+  const ss=[1,2,3].map(k=>document.querySelector(`select[data-k="${r.id}-${k}"]`));
+  const vals=[...ss[0].options].map(o=>o.value).filter(Boolean);
+  for(let i=vals.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vals[i],vals[j]]=[vals[j],vals[i]]}
+  ss.forEach((s,i)=>{s.value=vals[i];const pk=s.parentNode;pk.classList.remove("flash");void pk.offsetWidth;pk.classList.add("flash")});
+ });
+ refresh();document.getElementById("err").textContent="";
+};
 document.getElementById("tclose").onclick=()=>document.getElementById("modal").classList.remove("on");
 // 반짝이 조각
 const sp=document.getElementById("sparks"),cols=["#ffc83d","#ff2e4d","#2e8bff","#ffffff","#8a5cff"];
