@@ -152,6 +152,7 @@ section{max-width:1080px;margin:0 auto;padding:56px 16px}
 .terms summary{cursor:pointer;font-weight:700;color:#cfd6f5;padding:10px 2px}
 .terms ul{margin:6px 0 4px;padding-left:18px;line-height:1.55}
 .ticket .btn.ghost{background:transparent;color:#e8ecff;border:2px solid #ffffff40;box-shadow:none}
+.submit .btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .ticket .btn:disabled{opacity:.6;cursor:wait}
 #tkmsg.warn{color:#ffb74d;opacity:1!important;font-size:13.5px;font-weight:800}
 .terr{color:#ff7a8a;text-align:center;font-size:13px;font-weight:700;min-height:0;margin-top:8px}
@@ -265,7 +266,7 @@ const API="https://script.google.com/macros/s/AKfycbxJgC9YeJ0-hgaEQq791uJccyMjm8
 let TEAMS={asia:[],eu:[],na:[]},DEADLINE="";
 const SLOTS=8;
 const T={
- en:{termsT:"Collection and use of personal information (required)",termsB:"<li>Collected: UID, in-game nickname, your picks, submission time, language setting</li><li>Purpose: used only to confirm entries and send rewards for this event. Never used for marketing or any other purpose.</li><li>Retention: deleted after event rewards have been sent.</li><li>You may decline, but you cannot take part in the event without agreeing.</li>",agree:"I agree to the collection and use of my information for this event (required)",e5:"Please agree to the collection and use of your information.",cfT:"Submit these picks?",cfD:"⚠ Once submitted, your picks cannot be changed.",dup:"This UID has already entered. Each UID can enter only once.",wait:"Loading the team list...",doneB:"You have already entered on this device (UID {uid}). Each UID can enter only once.",closedB:"Picks are closed. Thank you for your interest!",cfEdit:"Edit",cfSend:"Submit",rnd:"Random Picks",rndD:"Not sure? Fill all 9 at random, then change any you like.",saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
+ en:{termsT:"Collection and use of personal information (required)",termsB:"<li>Collected: UID, in-game nickname, your picks, submission time, language setting</li><li>Purpose: used only to confirm entries and send rewards for this event. Never used for marketing or any other purpose.</li><li>Retention: deleted after event rewards have been sent.</li><li>You may decline, but you cannot take part in the event without agreeing.</li>",agree:"I agree to the collection and use of my information for this event (required)",e5:"Please agree to the collection and use of your information.",cfT:"Submit these picks?",cfD:"⚠ Once submitted, your picks cannot be changed.",dup:"This UID has already entered. Each UID can enter only once. If you did not enter it, please open a ticket on our official Discord.",busy:"Many entries are coming in right now. Please try again in a moment.",maybe:"Your earlier submission may have already gone through. This UID is now registered.",changed:"The team list was updated. Please check your picks and submit again.",loadFail:"Could not load the event settings. Retrying...",wait:"Loading the team list...",doneB:"You have already entered on this device (UID {uid}). Each UID can enter only once.",closedB:"Picks are closed. Thank you for your interest!",cfEdit:"Edit",cfSend:"Submit",rnd:"Random Picks",rndD:"Not sure? Fill all 9 at random, then change any you like.",saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
   fRegions:"REGIONS",fPicks:"PICKS",fEntry:"ENTRY",fFree:"REWARDS",rsub:"Pick 1st · 2nd · 3rd",
   howT:"How to <span>Play</span>",howD:"One entry. Three regions. Nine picks.",
   r1b:"Pick the podium",r1p:"Choose 1st, 2nd and 3rd for ASIA, EU and NA, all at once.",
@@ -281,7 +282,7 @@ const T={
   tkT:"Picks Saved!",tkOk:"Close",slot:"Team",tbaT:"TBA",choose:"Select",
   e1:"Please enter your 11-digit UID (numbers only).",uidN:"UID must be 11 digits. You entered {n}.",uidX:"Numbers only, please.",uidOk:"✓ 11 digits",e2:"Please enter your in-game nickname.",e3:"Fill all 9 podium spots.",e4:"Each team can appear only once per region.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>No purchase needed · One entry per UID"},
- ko:{termsT:"개인정보 수집·이용 안내 (필수)",termsB:"<li>수집 항목: UID, 인게임 닉네임, 예측 내용, 제출 시각, 언어 설정</li><li>이용 목적: 이 이벤트의 참여 확인과 보상 지급에만 사용하며, 마케팅 등 다른 목적으로는 사용하지 않습니다.</li><li>보유 기간: 이벤트 보상 지급 완료 후 파기합니다.</li><li>동의를 거부할 수 있으나, 거부하면 이벤트에 참여할 수 없습니다.</li>",agree:"이벤트 참여를 위한 개인정보 수집·이용에 동의합니다 (필수)",e5:"개인정보 수집·이용에 동의해 주세요.",cfT:"이대로 제출할까요?",cfD:"⚠ 제출 후에는 예측을 수정할 수 없습니다.",dup:"이미 참여한 UID입니다. UID당 1회만 참여할 수 있습니다.",wait:"팀 명단을 불러오는 중입니다...",doneB:"이 기기에서 이미 참여했습니다 (UID {uid}). UID당 1회만 참여할 수 있습니다.",closedB:"예측이 마감되었습니다. 관심 가져 주셔서 감사합니다!",cfEdit:"수정하기",cfSend:"제출하기",rnd:"랜덤 선택",rndD:"고민되면 아홉 칸을 무작위로 채운 뒤 원하는 칸만 바꿔 보세요.",saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
+ ko:{termsT:"개인정보 수집·이용 안내 (필수)",termsB:"<li>수집 항목: UID, 인게임 닉네임, 예측 내용, 제출 시각, 언어 설정</li><li>이용 목적: 이 이벤트의 참여 확인과 보상 지급에만 사용하며, 마케팅 등 다른 목적으로는 사용하지 않습니다.</li><li>보유 기간: 이벤트 보상 지급 완료 후 파기합니다.</li><li>동의를 거부할 수 있으나, 거부하면 이벤트에 참여할 수 없습니다.</li>",agree:"이벤트 참여를 위한 개인정보 수집·이용에 동의합니다 (필수)",e5:"개인정보 수집·이용에 동의해 주세요.",cfT:"이대로 제출할까요?",cfD:"⚠ 제출 후에는 예측을 수정할 수 없습니다.",dup:"이미 참여한 UID입니다. UID당 1회만 참여할 수 있습니다. 본인이 참여하지 않았다면 공식 디스코드 티켓으로 문의해 주세요.",busy:"지금 참여가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",maybe:"방금 보낸 제출이 이미 접수된 것으로 보입니다. 이 UID는 참여가 완료되었습니다.",changed:"팀 명단이 바뀌었습니다. 선택을 확인한 뒤 다시 제출해 주세요.",loadFail:"이벤트 설정을 불러오지 못했습니다. 다시 시도하는 중...",wait:"팀 명단을 불러오는 중입니다...",doneB:"이 기기에서 이미 참여했습니다 (UID {uid}). UID당 1회만 참여할 수 있습니다.",closedB:"예측이 마감되었습니다. 관심 가져 주셔서 감사합니다!",cfEdit:"수정하기",cfSend:"제출하기",rnd:"랜덤 선택",rndD:"고민되면 아홉 칸을 무작위로 채운 뒤 원하는 칸만 바꿔 보세요.",saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
   fRegions:"지역",fPicks:"예측 칸",fEntry:"참여 횟수",fFree:"보상 종류",rsub:"1위 · 2위 · 3위 선택",
   howT:"참여 <span>방법</span>",howD:"한 번 참여로 세 지역, 아홉 칸을 예측합니다.",
   r1b:"시상대 예측",r1p:"ASIA · EU · NA의 1위 · 2위 · 3위를 한 번에 선택합니다.",
@@ -297,7 +298,7 @@ const T={
   tkT:"예측 저장 완료!",tkOk:"닫기",slot:"팀",tbaT:"추후 공개",choose:"선택",
   e1:"UID 11자리를 정확히 입력해 주세요(숫자만).",uidN:"UID는 11자리입니다. 지금 {n}자리를 입력했습니다.",uidX:"숫자만 입력해 주세요.",uidOk:"✓ 11자리",e2:"인게임 닉네임을 입력해 주세요.",e3:"아홉 칸을 모두 채워 주세요.",e4:"한 지역에서 같은 팀은 한 번만 고를 수 있습니다.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>구매 없이 참여 · UID당 1회"},
- ja:{termsT:"個人情報の収集・利用について（必須）",termsB:"<li>収集項目：UID、ゲーム内ニックネーム、予想内容、送信日時、言語設定</li><li>利用目的：本イベントの参加確認と報酬送付にのみ使用し、マーケティングなど他の目的には使用しません。</li><li>保存期間：イベント報酬の送付完了後に破棄します。</li><li>同意を拒否することもできますが、その場合イベントには参加できません。</li>",agree:"イベント参加のための個人情報の収集・利用に同意します（必須）",e5:"個人情報の収集・利用に同意してください。",cfT:"この内容で送信しますか?",cfD:"⚠ 送信後は予想を変更できません。",dup:"このUIDはすでに参加済みです。UIDごとに1回のみ参加できます。",wait:"チーム一覧を読み込んでいます...",doneB:"この端末ですでに参加済みです（UID {uid}）。UIDごとに1回のみ参加できます。",closedB:"予想は締め切りました。ご関心いただきありがとうございます!",cfEdit:"修正する",cfSend:"送信する",rnd:"ランダム選択",rndD:"迷ったら9枠をランダムで埋めて、好きな枠だけ変えてみましょう。",saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
+ ja:{termsT:"個人情報の収集・利用について（必須）",termsB:"<li>収集項目：UID、ゲーム内ニックネーム、予想内容、送信日時、言語設定</li><li>利用目的：本イベントの参加確認と報酬送付にのみ使用し、マーケティングなど他の目的には使用しません。</li><li>保存期間：イベント報酬の送付完了後に破棄します。</li><li>同意を拒否することもできますが、その場合イベントには参加できません。</li>",agree:"イベント参加のための個人情報の収集・利用に同意します（必須）",e5:"個人情報の収集・利用に同意してください。",cfT:"この内容で送信しますか?",cfD:"⚠ 送信後は予想を変更できません。",dup:"このUIDはすでに参加済みです。UIDごとに1回のみ参加できます。ご本人が参加していない場合は、公式Discordのチケットでお問い合わせください。",busy:"ただいま参加が集中しています。しばらくしてからもう一度お試しください。",maybe:"先ほどの送信はすでに受け付けられたようです。このUIDは参加済みになりました。",changed:"チーム一覧が更新されました。選択を確認して、もう一度送信してください。",loadFail:"イベント設定を読み込めませんでした。再試行しています...",wait:"チーム一覧を読み込んでいます...",doneB:"この端末ですでに参加済みです（UID {uid}）。UIDごとに1回のみ参加できます。",closedB:"予想は締め切りました。ご関心いただきありがとうございます!",cfEdit:"修正する",cfSend:"送信する",rnd:"ランダム選択",rndD:"迷ったら9枠をランダムで埋めて、好きな枠だけ変えてみましょう。",saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
   fRegions:"地域",fPicks:"予想枠",fEntry:"参加回数",fFree:"報酬の種類",rsub:"1位 · 2位 · 3位を選択",
   howT:"参加<span>方法</span>",howD:"1回の参加で3地域、9枠を予想します。",
   r1b:"表彰台を予想",r1p:"ASIA · EU · NA の1位 · 2位 · 3位をまとめて選びます。",
@@ -364,7 +365,8 @@ document.getElementById("go").onclick=()=>{
  const ag=document.getElementById("agree");document.getElementById("agreebox").classList.toggle("need",!ag.checked);
  if(!ag.checked)return err.textContent=T[L].e5;
  err.textContent="";
- if(!API)return err.textContent=T[L].soon;
+ if(LOADFAIL){loadConfig(0);return err.textContent=T[L].loadFail}
+ if(!API||!OPEN)return err.textContent=T[L].soon;
  if(DEADLINE&&new Date()>new Date(DEADLINE))return err.textContent=T[L].closed;
  PENDING={uid,nick,picks};
  const tk=document.querySelector(".ticket");tk.classList.add("confirm");
@@ -382,17 +384,21 @@ function fillTicket(uid,nick,picks){
 document.getElementById("tedit").onclick=()=>document.getElementById("modal").classList.remove("on");
 document.getElementById("tsend").onclick=()=>{
  if(!PENDING)return;const {uid,nick,picks}=PENDING,terr=document.getElementById("terr");
- const btn=document.getElementById("tsend"),edit=document.getElementById("tedit"),body={uid,nick,lang:L,consent:true,picks:{}};
+ const btn=document.getElementById("tsend"),edit=document.getElementById("tedit"),body={uid,nick,lang:L,consent:true,consentVer:CONSENT_VER,picks:{}};
  REGIONS.forEach(r=>body.picks[r.id]=[1,2,3].map(k=>picks[r.id+"-"+k]));
  btn.disabled=edit.disabled=true;btn.textContent=T[L].saving;terr.textContent="";
- fetch(API,{method:"POST",body:JSON.stringify(body)}).then(x=>x.json()).then(res=>{
-  if(!res.ok){terr.textContent=res.code==="dup"?T[L].dup:res.code==="closed"?T[L].closed:res.code==="uid"?T[L].e1:res.code==="nick"?T[L].e2:T[L].fail;return}
-  try{localStorage.setItem("ptp",JSON.stringify({uid,nick,picks,done:1}))}catch(e){}paintState();
+ const post=n=>fetch(API,{method:"POST",body:JSON.stringify(body)}).then(x=>x.json()).then(res=>res.code==="busy"&&n>0?new Promise(ok=>setTimeout(ok,1500+Math.floor(Math.random()*1500))).then(()=>post(n-1)):res);
+ post(2).then(res=>{
+  if(!res.ok){const c=res.code;
+   if(c==="dup"&&LASTFAIL===uid){terr.textContent="";saveDone(uid,picks);PENDING=null;document.querySelector(".ticket").classList.remove("confirm");document.getElementById("tkh").textContent=T[L].tkT;document.getElementById("tkmsg").textContent=T[L].maybe;document.getElementById("tkmsg").classList.remove("warn");return}
+   if(c==="team"||c==="picks"){terr.textContent=T[L].changed;loadConfig();return}
+   const m={dup:"dup",closed:"closed",soon:"soon",uid:"e1",nick:"e2",busy:"busy"};terr.textContent=m[c]?T[L][m[c]]:T[L].fail;return}
+  saveDone(uid,picks);
   document.querySelector(".ticket").classList.remove("confirm");
   document.getElementById("tkh").textContent=T[L].tkT;
   document.getElementById("tkmsg").textContent=T[L].okNew;document.getElementById("tkmsg").classList.remove("warn");
   PENDING=null;
- }).catch(()=>{terr.textContent=T[L].fail}).finally(()=>{btn.disabled=edit.disabled=false;btn.textContent=T[L].cfSend});
+ }).catch(()=>{LASTFAIL=uid;terr.textContent=T[L].fail}).finally(()=>{btn.disabled=edit.disabled=false;btn.textContent=T[L].cfSend});
 };
 function labelOf(r,v){if(TEAMS[r].length)return v;const i=v.charCodeAt(v.length-1)-65;return `${T[L].slot} ${String.fromCharCode(65+i)}`}
 function uidHint(){
@@ -402,26 +408,30 @@ function uidHint(){
  h.textContent=m;h.classList.toggle("ok",ok);i.classList.toggle("bad",!!m&&!ok);
 }
 document.getElementById("uid").addEventListener("input",uidHint);
-let READY=false;
+let READY=false,OPEN=false,LOADFAIL=false,LASTFAIL="",SOONMSG=false;const CONSENT_VER="2026-11-30";
+function saveDone(uid,picks){try{localStorage.setItem("ptp",JSON.stringify({done:1,tail:uid.slice(-4),picks,exp:Date.now()+30*864e5}))}catch(e){}paintState()}
 function paintState(){
  const box=document.getElementById("entrybox");let o={};try{o=JSON.parse(localStorage.getItem("ptp")||"{}")}catch(e){}
- const shut=!!(DEADLINE&&new Date()>new Date(DEADLINE));
+ const shut=!!(DEADLINE&&new Date()>new Date(DEADLINE));const soon=READY&&!!API&&!OPEN&&!shut&&!LOADFAIL;
  box.classList.toggle("locked",!READY);box.classList.toggle("shut",shut);
  document.getElementById("st-wait").classList.toggle("on",!READY);
  document.getElementById("st-closed").classList.toggle("on",shut);
  const d=document.getElementById("st-done");d.classList.toggle("on",!!o.done&&!shut);
- if(o.done)d.textContent=T[L].doneB.replace("{uid}",o.uid);
+ if(o.done)d.textContent=T[L].doneB.replace("{uid}","*******"+(o.tail||""));
  ["uid","nick","agree","go","rnd"].forEach(id=>document.getElementById(id).disabled=shut);
+ document.getElementById("go").disabled=shut||soon;const er=document.getElementById("err");
+ if(soon){er.textContent=T[L].soon;SOONMSG=true}else if(LOADFAIL){er.textContent=T[L].loadFail;SOONMSG=true}else if(SOONMSG){er.textContent="";SOONMSG=false}
 }
 function showClose(){const c=document.querySelector('[data-t="close"]');if(!c||!DEADLINE)return;
  const d=new Date(DEADLINE);c.textContent=`${T[L].closeAt} · `+d.toLocaleString({en:"en-US",ko:"ko-KR",ja:"ja-JP"}[L],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"})}
-function loadConfig(){
+function loadConfig(tries){
+ tries=tries===undefined?2:tries;
  const done=()=>{READY=true;paintState()};if(!API)return done();
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
  fetch(API,{signal:ac.signal}).then(x=>x.json()).then(c=>{
   if(c.teams&&REGIONS.every(r=>c.teams[r.id]&&c.teams[r.id].length>=3))TEAMS=c.teams;
-  DEADLINE=c.deadline||"";READY=true;setLang(L);
- }).catch(()=>{}).finally(()=>{clearTimeout(t);done()})}
+  LOADFAIL=false;DEADLINE=c.deadline||"";OPEN=c.open!==undefined?c.open===true:!!(DEADLINE&&REGIONS.every(r=>c.teams&&c.teams[r.id]&&c.teams[r.id].length>=3));READY=true;setLang(L);
+ }).catch(()=>{if(tries>0){setTimeout(()=>loadConfig(tries-1),2500)}LOADFAIL=true}).finally(()=>{clearTimeout(t);done()})}
 document.getElementById("agree").onchange=e=>{if(e.target.checked)document.getElementById("agreebox").classList.remove("need")};
 document.getElementById("rnd").onclick=e=>{
  const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");
@@ -431,7 +441,7 @@ document.getElementById("rnd").onclick=e=>{
   for(let i=vals.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vals[i],vals[j]]=[vals[j],vals[i]]}
   ss.forEach((s,i)=>{s.value=vals[i];const pk=s.parentNode;pk.classList.remove("flash");void pk.offsetWidth;pk.classList.add("flash")});
  });
- refresh();document.getElementById("err").textContent="";
+ refresh();document.getElementById("err").textContent="";SOONMSG=false;paintState();
 };
 document.getElementById("tclose").onclick=()=>document.getElementById("modal").classList.remove("on");
 // 반짝이 조각
@@ -439,8 +449,9 @@ const sp=document.getElementById("sparks"),cols=["#ffc83d","#ff2e4d","#2e8bff","
 for(let i=0;i<34;i++){const s=document.createElement("i");s.className="spark";s.style.left=Math.random()*100+"%";s.style.background=cols[i%cols.length];s.style.animationDuration=(5+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*10)+"s";sp.appendChild(s)}
 // 링크로 들어와도 맨 위에서 시작
 if(location.hash){history.replaceState(null,"",location.pathname)}scrollTo(0,0);
+// 예전 저장값(UID·닉네임) 지우기·만료 — 첫 화면을 그리기 전에
+try{const o=JSON.parse(localStorage.getItem("ptp")||"{}");if(o.exp&&Date.now()>o.exp)localStorage.removeItem("ptp");else if(o.uid||o.nick){localStorage.setItem("ptp",JSON.stringify({done:1,tail:String(o.uid||"").slice(-4),picks:o.picks||{},exp:Date.now()+30*864e5}))}}catch(e){}
 setLang("en");
-try{const o=JSON.parse(localStorage.getItem("ptp")||"{}");if(o.uid&&!o.done){o.done=1;localStorage.setItem("ptp",JSON.stringify(o))}if(o.uid){document.getElementById("uid").value=o.uid;document.getElementById("nick").value=o.nick||""}}catch(e){}
 loadConfig();
 </script>
 </body></html>
