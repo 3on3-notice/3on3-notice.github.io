@@ -108,6 +108,11 @@ section{max-width:1080px;margin:0 auto;padding:56px 16px}
 .pd.b{background:linear-gradient(180deg,#f4a46b,#8a4a1f);color:#2b1205;min-height:104px}
 .pd select{width:100%;margin-top:8px;border:0;border-radius:8px;padding:9px 4px;font-weight:700;font-size:13px;font-family:inherit;background:#ffffffe6;color:#111;cursor:pointer}
 .pd select.empty{color:#777}
+.pk{position:relative;margin-top:8px;min-height:40px;padding:6px 16px 6px 6px;border-radius:8px;background:#ffffffe6;color:#111;font-weight:700;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;overflow-wrap:break-word;word-break:keep-all}
+.pk:after{content:"";position:absolute;right:6px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:#555}
+.pk.empty{color:#777}
+.pk .pkl{min-width:0}
+.pd .pk select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .submit{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
 .err{color:#ff8a9a;font-weight:700;min-height:20px;text-align:center}
 .note{color:var(--mute);font-size:12.5px;text-align:center}
@@ -279,7 +284,7 @@ function buildRegions(){
  REGIONS.forEach(r=>{
   const el=document.createElement("div");el.className="reg";el.dataset.r=r.id;
   const opts=teamOpts(r.id);
-  const sel=(k)=>`<select data-k="${r.id}-${k}"><option value="">${T[L].choose}</option>${opts.map((t,i)=>`<option value="${esc(TEAMS[r.id].length?t:slotName(i))}">${esc(t)}</option>`).join("")}</select>`;
+  const sel=(k)=>`<div class="pk"><span class="pkl"></span><select data-k="${r.id}-${k}"><option value="">${T[L].choose}</option>${opts.map((t,i)=>`<option value="${esc(TEAMS[r.id].length?t:slotName(i))}">${esc(t)}</option>`).join("")}</select></div>`;
   el.innerHTML=`<img class="mascot" src="img/players/${r.img[1]}.webp" alt="">
    <div class="rh"><div><div class="rn">${r.name}</div><div class="rsub">${T[L].rsub}</div></div></div><span class="done" id="d-${r.id}">0/3</span>
    <div class="podium">
@@ -294,9 +299,9 @@ function buildRegions(){
 }
 function refresh(){
  REGIONS.forEach(r=>{
-  const ss=[...document.querySelectorAll(`select[data-k^="${r.id}-"]`)];
+  const ss=[...document.querySelectorAll(`select[data-k^="${r.id}-"]`)];ss.forEach(s=>{if(s.selectedIndex<0)s.selectedIndex=0});
   const vals=ss.map(s=>s.value).filter(v=>v!=="");
-  ss.forEach(s=>{s.classList.toggle("empty",!s.value);[...s.options].forEach(o=>{o.disabled=o.value!==""&&o.value!==s.value&&vals.includes(o.value)})});
+  ss.forEach(s=>{if(s.selectedIndex<0)s.selectedIndex=0;s.classList.toggle("empty",!s.value);const pk=s.parentNode;pk.classList.toggle("empty",!s.value);pk.querySelector(".pkl").textContent=s.options[s.selectedIndex].text;[...s.options].forEach(o=>{o.disabled=o.value!==""&&o.value!==s.value&&vals.includes(o.value)})});
   const d=document.getElementById("d-"+r.id);d.textContent=`${vals.length}/3`;d.classList.toggle("ok",vals.length===3);
  });
 }
