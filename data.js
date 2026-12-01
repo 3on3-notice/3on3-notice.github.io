@@ -16,7 +16,7 @@ window.NOTICE = {
     issuesEmpty: "현재 확인된 이슈가 없습니다.", st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료", notice: "공지", delivered: "지급 완료" }, added: "추가", dl: { found: "확인", fixed: "수정" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "추수감사절 주간 이벤트 (로그인 · 접속 유지)", pop: "img/banner/1125-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "추수감사절 주간 이벤트 (로그인 · 접속 유지)", img: "img/banner/1125-weekly-event-art.png", pop: "img/banner/1125-weekly-event-{L}.jpg",
         desc: "추수감사절을 맞아 준비한 주간 이벤트! 로그인하고 게임에 접속해 있으면 초월 노트와 교본 등 다양한 성장 아이템과 특별한 네임택을 획득하실 수 있습니다!",
         big: { k: "이벤트 기간", v: "11/25 - 12/2 16:59 KST", deadline: "2026-12-02T07:59:00Z" },
         items: [{ t: "로그인 이벤트", more: [["DAY 1", "초월 노트 x1"], ["DAY 2", "초월 노트 x1"], ["DAY 3", "'블랙 프라이데이!' 네임택 x1"], ["DAY 4", "초월 노트 x1"], ["DAY 5", "초월 노트 x1"], ["DAY 6", "'추수감사절 칠면조' 네임택 x1"], ["DAY 7", "초월 노트 x1"]] },
@@ -46,7 +46,7 @@ window.NOTICE = {
     issuesEmpty: "There are no known issues at this time.", st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed", notice: "Notice", delivered: "Delivered" }, added: "Added", dl: { found: "Reported", fixed: "Fixed" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "Thanksgiving Weekly Event (Login & Stay Connected)", pop: "img/banner/1125-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "Thanksgiving Weekly Event (Login & Stay Connected)", img: "img/banner/1125-weekly-event-art.png", pop: "img/banner/1125-weekly-event-{L}.jpg",
         desc: "A weekly event to celebrate Thanksgiving! Log in and stay connected to earn Intensive Notes, Manuals and special Nametags!",
         big: { k: "Event Period", v: "Nov 25 - Dec 1, 23:59 PST", deadline: "2026-12-02T07:59:00Z" },
         items: [{ t: "Login Bonus", more: [["DAY 1", "Intensive Note x1"], ["DAY 2", "Intensive Note x1"], ["DAY 3", "'Black Friday!' Nametag x1"], ["DAY 4", "Intensive Note x1"], ["DAY 5", "Intensive Note x1"], ["DAY 6", "'Thanksgiving Turkey' Nametag x1"], ["DAY 7", "Intensive Note x1"]] },
@@ -76,7 +76,7 @@ window.NOTICE = {
     issuesEmpty: "現在確認されている不具合はありません。", st: { checking: "確認中", planned: "修正予定", fixed: "修正済み", notice: "お知らせ", delivered: "配布済み" }, added: "追加", dl: { found: "確認", fixed: "修正" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "感謝祭 週間イベント（ログイン・接続維持）", pop: "img/banner/1125-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "感謝祭 週間イベント（ログイン・接続維持）", img: "img/banner/1125-weekly-event-art.png", pop: "img/banner/1125-weekly-event-{L}.jpg",
         desc: "感謝祭を記念した週間イベント！ログインしてゲームに接続しているだけで、超越ノートや教本などの成長アイテムと特別なネームタグを獲得できます！",
         big: { k: "イベント期間", v: "11月25日 - 12月2日 16:59 JST", deadline: "2026-12-02T07:59:00Z" },
         items: [{ t: "ログインイベント", more: [["1日目", "超越ノート x1"], ["2日目", "超越ノート x1"], ["3日目", "特別ネームタグ x1"], ["4日目", "超越ノート x1"], ["5日目", "超越ノート x1"], ["6日目", "特別ネームタグ x1"], ["7日目", "超越ノート x1"]] },
