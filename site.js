@@ -8,19 +8,19 @@
    예) { id: "court-summit", kind: "notice", path: "/court-summit/", art: "/court-summit/art.jpg", date: "…", state: "live", kr: {…}, en: {…}, jp: {…} } */
 window.SITE = {
   text: {
-    kr: { rail: "바로가기", railPrev: "이전", railNext: "다음", kinds: { guide: "가이드", video: "영상", notice: "공지" }, watch: "영상 보기",
+    kr: { rail: "바로가기", railPrev: "이전", railNext: "다음", kinds: { guide: "가이드", video: "영상", notice: "공지", event: "이벤트" }, watch: "영상 보기",
           home: "공지 홈", guides: "가이드", pastGuides: "지난 가이드", pastNotices: "지난 점검 안내", open: "보기", since: "게시",
           unit: "건", viewingPast: "지난 공지를 보고 있습니다", latest: "이번 주 공지 보기",
           cat: "공지", hl: "점검 하이라이트", relGuides: "관련 가이드", pastMaint: "지난 점검 안내", updatedOn: "업데이트",
           prevWeek: "이전 점검", nextWeek: "다음 점검", prevMonth: "이전 달", nextMonth: "다음 달", pickMonth: "달 고르기", thisWeek: "이번 주", viewing: "보는 중", count: "{n}건", count1: "1건", seeBanner: "배너 보기", seeScreen: "화면 보기",
           tags: { new: "신규", renew: "개편", change: "변경", event: "이벤트", end: "종료", reward: "지급", limit: "기한" } },
-    en: { rail: "Quick Links", railPrev: "Previous", railNext: "Next", kinds: { guide: "Guide", video: "Video", notice: "Notice" }, watch: "Watch",
+    en: { rail: "Quick Links", railPrev: "Previous", railNext: "Next", kinds: { guide: "Guide", video: "Video", notice: "Notice", event: "Event" }, watch: "Watch",
           home: "Notice Home", guides: "Guides", pastGuides: "Past Guides", pastNotices: "Past Maintenance Notices", open: "Open", since: "Posted",
           unit: "", viewingPast: "You are viewing a past notice", latest: "See this week's notice",
           cat: "Notice", hl: "Maintenance Highlights", relGuides: "Related Guides", pastMaint: "Past Maintenance Notices", updatedOn: "Updated",
           prevWeek: "Previous", nextWeek: "Next", prevMonth: "Previous month", nextMonth: "Next month", pickMonth: "Choose a month", thisWeek: "This week", viewing: "Viewing", count: "{n} notices", count1: "1 notice", seeBanner: "View banner", seeScreen: "View screen",
           tags: { new: "New", renew: "Renewal", change: "Change", event: "Event", end: "Ended", reward: "Reward", limit: "Deadline" } },
-    jp: { rail: "クイックリンク", railPrev: "前へ", railNext: "次へ", kinds: { guide: "ガイド", video: "動画", notice: "お知らせ" }, watch: "動画を見る",
+    jp: { rail: "クイックリンク", railPrev: "前へ", railNext: "次へ", kinds: { guide: "ガイド", video: "動画", notice: "お知らせ", event: "イベント" }, watch: "動画を見る",
           home: "お知らせホーム", guides: "ガイド", pastGuides: "過去のガイド", pastNotices: "過去のメンテナンスのご案内", open: "見る", since: "掲載",
           unit: "件", viewingPast: "過去のお知らせを表示しています", latest: "今週のお知らせを見る",
           cat: "お知らせ", hl: "メンテナンスハイライト", relGuides: "関連ガイド", pastMaint: "過去のメンテナンスのご案内", updatedOn: "更新",
@@ -30,7 +30,17 @@ window.SITE = {
   pages: [
     // 11/18 사용자 지시: 11/18 업데이트 상세(공식 홈페이지 개발자 노트 6969)는 프리스타일 가이드가 아니라 공지 홈 바로가기에 연결. 화면에 '패치 노트'라는 말은 쓰지 않는다
     // 11/25 판을 올리며(12/1) 11/18 업데이트 상세는 past 로. 11/25 는 공식 홈페이지 상세 글이 없어 11/25 업데이트 영상을 건다
-    { id: "video-1125", kind: "video", yt: "XNfnjUJqmLc", date: "2026-11-25", state: "live",
+    // 12/2 승부예측 담당 대화 요청: 대진표 공개·접수 시작(open:true) 때 live 로 올린다. 그 전엔 off. 마감 12/5 18:00 KST 뒤 내릴지 사용자에게 묻는다
+    { id: "predict-1202", kind: "event", path: "/predict/", date: "2026-12-02", state: "off", color: "#F2B705", art: "/predict/img/crew.webp",
+      kr: { title: "12월 챔피언십 승부예측", desc: "3지역 우승팀을 맞혀 보세요 · 12/5(토) 18:00 KST 마감" },
+      en: { title: "Pick the Podium", desc: "Pick the top 3 teams in all 3 regions · Closes Dec 5, 01:00 PST" },
+      jp: { title: "チャンピオンシップ 予想イベント", desc: "3地域の上位チームを予想しよう · 12/5(土) 18:00 JST 締切" } },
+    // 12/2: 공식 홈페이지 개발자 노트에 12/2 글이 없어 12/2 업데이트 영상을 건다. 11/25 영상은 off
+    { id: "video-1202", kind: "video", yt: "7gamz_RwPbo", date: "2026-12-02", state: "live",
+      kr: { title: "12/2 업데이트 영상", desc: "JOY 와 함께 보는 12/2 10주년 업데이트" },
+      en: { title: "Dec 2 Update Video", desc: "JOY walks through the Dec 2 10th Anniversary update" },
+      jp: { title: "12/2 アップデート動⁠画", desc: "JOY と見る 12/2 10周年アップデート" } },
+    { id: "video-1125", kind: "video", yt: "XNfnjUJqmLc", date: "2026-11-25", state: "off",
       kr: { title: "11/25 업데이트 영상", desc: "JOY 와 함께 보는 11/25 업데이트" },
       en: { title: "Nov 25 Update Video", desc: "JOY walks through the Nov 25 update" },
       jp: { title: "11/25 アップデート動画", desc: "JOY と見る 11/25 アップデート" } },
