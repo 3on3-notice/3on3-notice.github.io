@@ -16,7 +16,7 @@ window.NOTICE = {
     issuesEmpty: "현재 확인된 이슈가 없습니다.", st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료", notice: "공지", delivered: "지급 완료" }, added: "추가", dl: { found: "확인", fixed: "수정" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "10주년 주간 이벤트 (로그인 · 접속 유지)", img: "img/banner/1202-weekly-event-art.png", pop: "img/banner/1202-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "10주년 주간 이벤트 (로그인 · 접속 유지)", img: "img/banner/1202-weekly-event-art-kr.jpg", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "3on3 프리스타일 10주년 기념 주간 이벤트! 로그인하고 게임에 접속해 있으면 10주년 기념 버프볼과 다양한 성장 아이템을 획득하실 수 있습니다!",
         big: { k: "이벤트 기간", v: "12/2 - 12/9 16:59 KST", deadline: "2026-12-09T07:59:00Z" },
         items: [{ t: "로그인 이벤트", more: [["DAY 1", "10주년 기념 버프볼 (코인 10%, 10회) x1"], ["DAY 2", "선택형 성장 박스 티켓 x3"], ["DAY 3", "선택형 코인 박스 티켓 x10"], ["DAY 4", "P-버프 교체권 x10"], ["DAY 5", "스킬 트레이닝 아이템 x10"], ["DAY 6", "골드 펫 뽑기 티켓 x3"], ["DAY 7", "초월 노트 x1"]] },
@@ -60,7 +60,7 @@ window.NOTICE = {
     issuesEmpty: "There are no known issues at this time.", st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed", notice: "Notice", delivered: "Delivered" }, added: "Added", dl: { found: "Reported", fixed: "Fixed" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "10th Anniversary Weekly Event (Login & Stay Connected)", img: "img/banner/1202-weekly-event-art.png", pop: "img/banner/1202-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "10th Anniversary Weekly Event (Login & Stay Connected)", img: "img/banner/1202-weekly-event-art-en.jpg", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "A weekly event to celebrate the 10th Anniversary of 3on3 FreeStyle! Log in and stay connected to earn the 10th Anniversary Buff Ball and various growth items!",
         big: { k: "Event Period", v: "Dec 2 - Dec 8, 23:59 PST", deadline: "2026-12-09T07:59:00Z" },
         items: [{ t: "Login Bonus", more: [["DAY 1", "10th Anniversary Buff Ball (Coin 10%, 10 times) x1"], ["DAY 2", "Selectable Growth Box Ticket x3"], ["DAY 3", "Selectable Coin Box Ticket x10"], ["DAY 4", "P-Buff Change Ticket x10"], ["DAY 5", "Skill Training Item x10"], ["DAY 6", "Gold Pet Adoption Ticket x3"], ["DAY 7", "Intensive Note x1"]] },
@@ -104,7 +104,7 @@ window.NOTICE = {
     issuesEmpty: "現在確認されている不具合はあり⁠ま⁠せ⁠ん⁠。", st: { checking: "確認中", planned: "修正予定", fixed: "修正済み", notice: "お知らせ", delivered: "配布済み" }, added: "追加", dl: { found: "確認", fixed: "修正" },
     issues: [],
     cards: [
-      { sec: "event", tag: "event", hl: true, title: "10周年 週間イベント（ロ⁠グ⁠イ⁠ン・接続維持）", img: "img/banner/1202-weekly-event-art.png", pop: "img/banner/1202-weekly-event-{L}.jpg",
+      { sec: "event", tag: "event", hl: true, title: "10周年 週間イベント（ロ⁠グ⁠イ⁠ン・接続維持）", img: "img/banner/1202-weekly-event-art-jp.jpg", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "3on3 FreeStyle 10周年を記念した週間イベント！ログインしてゲームに接続しているだけで、10周年記念バフボールと様々な成長アイテムを獲得できます！",
         big: { k: "イベント期間", v: "12月2日 - 12月9日 16:59 JST", deadline: "2026-12-09T07:59:00Z" },
         items: [{ t: "ログインイベント", more: [["1日目", "10周年記念バフボール（コイン10%、10回） x1"], ["2日目", "選択式成長ボックスチケット x3"], ["3日目", "選択式コインボックスチケット x10"], ["4日目", "P-バフ交換券 x10"], ["5日目", "スキルトレーニングアイテム x10"], ["6日目", "ゴールドペット養子縁組チケット x3"], ["7日目", "超越ノート x1"]] },
