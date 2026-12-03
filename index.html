@@ -110,6 +110,7 @@ html:lang(ja) .hero h1 b{display:inline-block}   /* 일본어는 'メンテナ�
 .hl-big{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;overflow:hidden;border:1px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#1A1A1A) 0%,#161616 78%);padding:18px 20px;text-decoration:none;color:#fff;transition:transform .15s}
 .hl-big:hover{transform:translateY(-3px)}
 .hl-big img{position:absolute;left:8%;top:12px;width:84%;height:64%;object-fit:contain}
+.hl-big img:not(.ban){position:relative;left:auto;top:auto;display:block;align-self:center;width:100%;max-width:300px;height:auto;aspect-ratio:545/465;margin:0 auto 14px}   /* 12/3 웹검수: 그림을 글 위 칸으로 빼서 제목이 2~3줄이어도 그림에 겹치지 않게 */
 .hl-big img.ban{left:0;top:0;width:100%;height:66%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 .hl-bi{position:absolute;left:0;right:0;top:40px;display:grid;place-items:center;color:var(--c)}
 .hl-bi svg{width:88px;height:88px}
@@ -134,7 +135,7 @@ html:lang(ja) .hero h1 b{display:inline-block}   /* 일본어는 'メンテナ�
 .dd:empty{display:none}
 
 /* 변경 카드 */
-.pc{margin-top:18px;border:1px solid var(--line);background:var(--panel);padding:26px 30px 28px}
+.pc{margin-top:18px;border:1px solid var(--line);background:var(--panel);padding:26px 30px 28px;scroll-margin-top:calc(var(--gnb) + 16px)}   /* 12/3 웹검수: 하이라이트 링크로 왔을 때 카드 윗부분이 고정 탭에 가리지 않게 */
 .pc-h{display:flex;align-items:center;gap:18px}
 .pc-ic{flex:none;width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 14%,#161616);color:var(--c)}
 .pc-ic svg{width:36px;height:36px}
