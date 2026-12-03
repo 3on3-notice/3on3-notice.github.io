@@ -8,6 +8,9 @@
 <style>
 :root{--bg:#07091a;--red:#ff2e4d;--blue:#2e8bff;--gold:#ffc83d;--silver:#cfd8e6;--bronze:#e08a4c;--ink:#f4f6ff;--mute:#9aa6c8;--card:#121633}
 *{box-sizing:border-box}
+html[lang=zh] .title .a,html[lang=zh] .title .b,html[lang=zh] .season,html[lang=zh] .chip,html[lang=zh] .rn,html[lang=zh] .trow b{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;font-weight:900}
+html[lang=zh] .title .a{letter-spacing:.5em;margin-right:-.5em}html[lang=zh] .title .b{letter-spacing:.06em}html[lang=zh] .season{letter-spacing:.3em}
+html[lang=zh] body{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans KR',system-ui,sans-serif}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Noto Sans JP',system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}
@@ -186,17 +189,17 @@ footer{text-align:center;color:#6b7699;font-size:12px;padding:30px 16px 60px;lin
 </style>
 </head>
 <body>
-<div class="lang"><button data-l="en" class="on">EN</button><button data-l="ko">KO</button><button data-l="ja">JA</button></div>
+<div class="lang"><button data-l="en" class="on">EN</button><button data-l="ko">KO</button><button data-l="ja">JA</button><button data-l="zh">中文</button></div>
 
 <header class="hero" id="top">
  <div class="beam l"></div><div class="beam r"></div>
  <div id="sparks"></div>
  <div class="htop">
   <span class="badge" data-t="badge"></span>
-  <h1 class="title"><span class="a">Pick the</span><span class="b">Podium</span></h1>
-  <div class="season">DECEMBER CHAMPIONSHIP</div><br>
+  <h1 class="title"><span class="a" data-t="ttlA">Pick the</span><span class="b" data-t="ttlB">Podium</span></h1>
+  <div class="season" data-t="season">DECEMBER CHAMPIONSHIP</div><br>
   <div class="hsub" data-t="hsub"></div>
-  <div class="chips"><span class="chip" style="--c:#ff2e4d">ASIA</span><span class="chip" style="--c:#8a5cff">EU</span><span class="chip" style="--c:#2e8bff">NA</span></div>
+  <div class="chips"><span class="chip" style="--c:#ff2e4d" data-t="rgAsia">ASIA</span><span class="chip" style="--c:#8a5cff" data-t="rgEu">EU</span><span class="chip" style="--c:#2e8bff" data-t="rgNa">NA</span></div>
  </div>
  <div class="crewwrap"><img class="crew" src="img/crew.webp" alt=""></div>
  <div class="floorfade"></div>
@@ -267,7 +270,7 @@ const API="https://script.google.com/macros/s/AKfycbxJgC9YeJ0-hgaEQq791uJccyMjm8
 let TEAMS={asia:[],eu:[],na:[]},DEADLINE="";
 const SLOTS=8;
 const T={
- en:{termsT:"Collection and use of personal information (required)",termsB:"<li>Collected: UID, in-game nickname, your picks, submission time, language setting</li><li>Purpose: used only to confirm entries and send rewards for this event. Never used for marketing or any other purpose.</li><li>Retention: deleted after event rewards have been sent.</li><li>You may decline, but you cannot take part in the event without agreeing.</li>",agree:"I agree to the collection and use of my information for this event (required)",e5:"Please agree to the collection and use of your information.",cfT:"Submit these picks?",cfD:"⚠ Once submitted, your picks cannot be changed.",dup:"This UID has already entered. Each UID can enter only once. If you did not enter it, please open a ticket on our official Discord.",busy:"Many entries are coming in right now. Please try again in a moment.",maybe:"Your earlier submission may have already gone through. This UID is now registered.",changed:"The team list was updated. Please check your picks and submit again.",loadFail:"Could not load the event settings. Retrying...",wait:"Loading the team list...",doneB:"You have already entered on this device (UID {uid}). Each UID can enter only once.",closedB:"Picks are closed. Thank you for your interest!",cfEdit:"Edit",cfSend:"Submit",rnd:"Random Picks",rndD:"Not sure? Fill all 9 at random, then change any you like.",saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
+ en:{ttlA:"Pick the",ttlB:"Podium",season:"DECEMBER CHAMPIONSHIP",rgAsia:"ASIA",rgEu:"EU",rgNa:"NA",ph:"e.g. 12345678901",docT:"3on3 FreeStyle Championship | Pick the Podium",termsT:"Collection and use of personal information (required)",termsB:"<li>Collected: UID, in-game nickname, your picks, submission time, language setting</li><li>Purpose: used only to confirm entries and send rewards for this event. Never used for marketing or any other purpose.</li><li>Retention: deleted after event rewards have been sent.</li><li>You may decline, but you cannot take part in the event without agreeing.</li>",agree:"I agree to the collection and use of my information for this event (required)",e5:"Please agree to the collection and use of your information.",cfT:"Submit these picks?",cfD:"⚠ Once submitted, your picks cannot be changed.",dup:"This UID has already entered. Each UID can enter only once. If you did not enter it, please open a ticket on our official Discord.",busy:"Many entries are coming in right now. Please try again in a moment.",maybe:"Your earlier submission may have already gone through. This UID is now registered.",changed:"The team list was updated. Please check your picks and submit again.",loadFail:"Could not load the event settings. Retrying...",wait:"Loading the team list...",doneB:"You have already entered on this device (UID {uid}). Each UID can enter only once.",closedB:"Picks are closed. Thank you for your interest!",cfEdit:"Edit",cfSend:"Submit",rnd:"Random Picks",rndD:"Not sure? Fill all 9 at random, then change any you like.",saving:"Saving...",okNew:"Your picks are in.",okUpd:"Your picks were updated.",fail:"Could not save. Please try again in a moment.",closed:"Picks are closed.",soon:"Entries open soon.",closeAt:"Picks close",privacy:"Your UID and nickname are used only to send rewards for this event.",badge:"3ON3 FREESTYLE · EVENT",hsub:"Call the top 3 of every region before the first tip-off.",cta:"Make My Picks",close:"Picks close at the first match · Date TBA",
   fRegions:"REGIONS",fPicks:"PICKS",fEntry:"ENTRY",fFree:"REWARDS",rsub:"Pick 1st · 2nd · 3rd",
   howT:"How to <span>Play</span>",howD:"One entry. Three regions. Nine picks.",
   r1b:"Pick the podium",r1p:"Choose 1st, 2nd and 3rd for ASIA, EU and NA, all at once.",
@@ -283,7 +286,7 @@ const T={
   tkT:"Picks Saved!",tkOk:"Close",slot:"Team",tbaT:"TBA",choose:"Select",
   e1:"Please enter your 11-digit UID (numbers only).",uidN:"UID must be 11 digits. You entered {n}.",uidX:"Numbers only, please.",uidOk:"✓ 11 digits",e2:"Please enter your in-game nickname.",e3:"Fill all 9 podium spots.",e4:"Each team can appear only once per region.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>No purchase needed · One entry per UID"},
- ko:{termsT:"개인정보 수집·이용 안내 (필수)",termsB:"<li>수집 항목: UID, 인게임 닉네임, 예측 내용, 제출 시각, 언어 설정</li><li>이용 목적: 이 이벤트의 참여 확인과 보상 지급에만 사용하며, 마케팅 등 다른 목적으로는 사용하지 않습니다.</li><li>보유 기간: 이벤트 보상 지급 완료 후 파기합니다.</li><li>동의를 거부할 수 있으나, 거부하면 이벤트에 참여할 수 없습니다.</li>",agree:"이벤트 참여를 위한 개인정보 수집·이용에 동의합니다 (필수)",e5:"개인정보 수집·이용에 동의해 주세요.",cfT:"이대로 제출할까요?",cfD:"⚠ 제출 후에는 예측을 수정할 수 없습니다.",dup:"이미 참여한 UID입니다. UID당 1회만 참여할 수 있습니다. 본인이 참여하지 않았다면 공식 디스코드 티켓으로 문의해 주세요.",busy:"지금 참여가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",maybe:"방금 보낸 제출이 이미 접수된 것으로 보입니다. 이 UID는 참여가 완료되었습니다.",changed:"팀 명단이 바뀌었습니다. 선택을 확인한 뒤 다시 제출해 주세요.",loadFail:"이벤트 설정을 불러오지 못했습니다. 다시 시도하는 중...",wait:"팀 명단을 불러오는 중입니다...",doneB:"이 기기에서 이미 참여했습니다 (UID {uid}). UID당 1회만 참여할 수 있습니다.",closedB:"예측이 마감되었습니다. 관심 가져 주셔서 감사합니다!",cfEdit:"수정하기",cfSend:"제출하기",rnd:"랜덤 선택",rndD:"고민되면 아홉 칸을 무작위로 채운 뒤 원하는 칸만 바꿔 보세요.",saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
+ ko:{ttlA:"Pick the",ttlB:"Podium",season:"DECEMBER CHAMPIONSHIP",rgAsia:"ASIA",rgEu:"EU",rgNa:"NA",ph:"e.g. 12345678901",docT:"3on3 FreeStyle Championship | Pick the Podium",termsT:"개인정보 수집·이용 안내 (필수)",termsB:"<li>수집 항목: UID, 인게임 닉네임, 예측 내용, 제출 시각, 언어 설정</li><li>이용 목적: 이 이벤트의 참여 확인과 보상 지급에만 사용하며, 마케팅 등 다른 목적으로는 사용하지 않습니다.</li><li>보유 기간: 이벤트 보상 지급 완료 후 파기합니다.</li><li>동의를 거부할 수 있으나, 거부하면 이벤트에 참여할 수 없습니다.</li>",agree:"이벤트 참여를 위한 개인정보 수집·이용에 동의합니다 (필수)",e5:"개인정보 수집·이용에 동의해 주세요.",cfT:"이대로 제출할까요?",cfD:"⚠ 제출 후에는 예측을 수정할 수 없습니다.",dup:"이미 참여한 UID입니다. UID당 1회만 참여할 수 있습니다. 본인이 참여하지 않았다면 공식 디스코드 티켓으로 문의해 주세요.",busy:"지금 참여가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",maybe:"방금 보낸 제출이 이미 접수된 것으로 보입니다. 이 UID는 참여가 완료되었습니다.",changed:"팀 명단이 바뀌었습니다. 선택을 확인한 뒤 다시 제출해 주세요.",loadFail:"이벤트 설정을 불러오지 못했습니다. 다시 시도하는 중...",wait:"팀 명단을 불러오는 중입니다...",doneB:"이 기기에서 이미 참여했습니다 (UID {uid}). UID당 1회만 참여할 수 있습니다.",closedB:"예측이 마감되었습니다. 관심 가져 주셔서 감사합니다!",cfEdit:"수정하기",cfSend:"제출하기",rnd:"랜덤 선택",rndD:"고민되면 아홉 칸을 무작위로 채운 뒤 원하는 칸만 바꿔 보세요.",saving:"저장 중...",okNew:"예측이 접수되었습니다.",okUpd:"예측이 수정되었습니다.",fail:"저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",closed:"예측이 마감되었습니다.",soon:"곧 참여가 열립니다.",closeAt:"예측 마감",privacy:"입력한 UID와 닉네임은 이 이벤트 보상 지급에만 사용됩니다.",badge:"3ON3 FREESTYLE · 이벤트",hsub:"첫 경기 전에 모든 지역의 1·2·3위를 예측해 보세요.",cta:"예측하러 가기",close:"첫 경기 시작 시 마감 · 일정 추후 안내",
   fRegions:"지역",fPicks:"예측 칸",fEntry:"참여 횟수",fFree:"보상 종류",rsub:"1위 · 2위 · 3위 선택",
   howT:"참여 <span>방법</span>",howD:"한 번 참여로 세 지역, 아홉 칸을 예측합니다.",
   r1b:"시상대 예측",r1p:"ASIA · EU · NA의 1위 · 2위 · 3위를 한 번에 선택합니다.",
@@ -299,7 +302,7 @@ const T={
   tkT:"예측 저장 완료!",tkOk:"닫기",slot:"팀",tbaT:"추후 공개",choose:"선택",
   e1:"UID 11자리를 정확히 입력해 주세요(숫자만).",uidN:"UID는 11자리입니다. 지금 {n}자리를 입력했습니다.",uidX:"숫자만 입력해 주세요.",uidOk:"✓ 11자리",e2:"인게임 닉네임을 입력해 주세요.",e3:"아홉 칸을 모두 채워 주세요.",e4:"한 지역에서 같은 팀은 한 번만 고를 수 있습니다.",
   foot:"3on3 FreeStyle Championship · Pick the Podium<br>구매 없이 참여 · UID당 1회"},
- ja:{termsT:"個人情報の収集・利用について（必須）",termsB:"<li>収集項目：UID、ゲーム内ニックネーム、予想内容、送信日時、言語設定</li><li>利用目的：本イベントの参加確認と報酬送付にのみ使用し、マーケティングなど他の目的には使用しません。</li><li>保存期間：イベント報酬の送付完了後に破棄します。</li><li>同意を拒否することもできますが、その場合イベントには参加できません。</li>",agree:"イベント参加のための個人情報の収集・利用に同意します（必須）",e5:"個人情報の収集・利用に同意してください。",cfT:"この内容で送信しますか?",cfD:"⚠ 送信後は予想を変更できません。",dup:"このUIDはすでに参加済みです。UIDごとに1回のみ参加できます。ご本人が参加していない場合は、公式Discordのチケットでお問い合わせください。",busy:"ただいま参加が集中しています。しばらくしてからもう一度お試しください。",maybe:"先ほどの送信はすでに受け付けられたようです。このUIDは参加済みになりました。",changed:"チーム一覧が更新されました。選択を確認して、もう一度送信してください。",loadFail:"イベント設定を読み込めませんでした。再試行しています...",wait:"チーム一覧を読み込んでいます...",doneB:"この端末ですでに参加済みです（UID {uid}）。UIDごとに1回のみ参加できます。",closedB:"予想は締め切りました。ご関心いただきありがとうございます!",cfEdit:"修正する",cfSend:"送信する",rnd:"ランダム選択",rndD:"迷ったら9枠をランダムで埋めて、好きな枠だけ変えてみましょう。",saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
+ ja:{ttlA:"Pick the",ttlB:"Podium",season:"DECEMBER CHAMPIONSHIP",rgAsia:"ASIA",rgEu:"EU",rgNa:"NA",ph:"e.g. 12345678901",docT:"3on3 FreeStyle Championship | Pick the Podium",termsT:"個人情報の収集・利用について（必須）",termsB:"<li>収集項目：UID、ゲーム内ニックネーム、予想内容、送信日時、言語設定</li><li>利用目的：本イベントの参加確認と報酬送付にのみ使用し、マーケティングなど他の目的には使用しません。</li><li>保存期間：イベント報酬の送付完了後に破棄します。</li><li>同意を拒否することもできますが、その場合イベントには参加できません。</li>",agree:"イベント参加のための個人情報の収集・利用に同意します（必須）",e5:"個人情報の収集・利用に同意してください。",cfT:"この内容で送信しますか?",cfD:"⚠ 送信後は予想を変更できません。",dup:"このUIDはすでに参加済みです。UIDごとに1回のみ参加できます。ご本人が参加していない場合は、公式Discordのチケットでお問い合わせください。",busy:"ただいま参加が集中しています。しばらくしてからもう一度お試しください。",maybe:"先ほどの送信はすでに受け付けられたようです。このUIDは参加済みになりました。",changed:"チーム一覧が更新されました。選択を確認して、もう一度送信してください。",loadFail:"イベント設定を読み込めませんでした。再試行しています...",wait:"チーム一覧を読み込んでいます...",doneB:"この端末ですでに参加済みです（UID {uid}）。UIDごとに1回のみ参加できます。",closedB:"予想は締め切りました。ご関心いただきありがとうございます!",cfEdit:"修正する",cfSend:"送信する",rnd:"ランダム選択",rndD:"迷ったら9枠をランダムで埋めて、好きな枠だけ変えてみましょう。",saving:"保存中...",okNew:"予想を受け付けました。",okUpd:"予想を更新しました。",fail:"保存できませんでした。しばらくしてからもう一度お試しください。",closed:"予想は締め切りました。",soon:"まもなく参加受付を開始します。",closeAt:"予想締切",privacy:"入力したUIDとニックネームは、このイベントの報酬送付にのみ使用されます。",badge:"3ON3 FREESTYLE · イベント",hsub:"最初の試合前に、全地域の1位・2位・3位を予想しよう。",cta:"予想する",close:"最初の試合開始で締切 · 日程は後日案内",
   fRegions:"地域",fPicks:"予想枠",fEntry:"参加回数",fFree:"報酬の種類",rsub:"1位 · 2位 · 3位を選択",
   howT:"参加<span>方法</span>",howD:"1回の参加で3地域、9枠を予想します。",
   r1b:"表彰台を予想",r1p:"ASIA · EU · NA の1位 · 2位 · 3位をまとめて選びます。",
@@ -314,11 +317,28 @@ const T={
   p2b:"表彰台完全的中",p2p:"3地域すべての1 · 2 · 3位を順位どおりに当てた場合",p2v:"100ポイント",
   tkT:"予想を保存しました!",tkOk:"閉じる",slot:"チーム",tbaT:"後日公開",choose:"選択",
   e1:"11桁のUIDを正しく入力してください(数字のみ)。",uidN:"UIDは11桁です。現在{n}桁入力されています。",uidX:"数字のみ入力してください。",uidOk:"✓ 11桁",e2:"ゲーム内ニックネームを入力してください。",e3:"9枠すべてを埋めてください。",e4:"同じ地域で同じチームは1回しか選べません。",
-  foot:"3on3 FreeStyle Championship · Pick the Podium<br>購入不要 · UIDごとに1回"}
+  foot:"3on3 FreeStyle Championship · Pick the Podium<br>購入不要 · UIDごとに1回"},
+ zh:{ttlA:"预测",ttlB:"领奖台",season:"十二月锦标赛",rgAsia:"亚洲",rgEu:"欧洲",rgNa:"北美",ph:"例：12345678901",docT:"3on3 FreeStyle 锦标赛 | 领奖台预测",termsT:"个人信息收集与使用说明（必填）",termsB:"<li>收集项目：UID、游戏内昵称、预测内容、提交时间、语言设置</li><li>使用目的：仅用于确认本次活动的参与情况及发放奖励，不会用于营销等其他用途。</li><li>保存期限：活动奖励发放完毕后销毁。</li><li>您可以拒绝同意，但拒绝后将无法参与本次活动。</li>",agree:"我同意为参与活动而收集和使用个人信息（必填）",e5:"请同意个人信息的收集与使用。",cfT:"确定按此提交吗？",cfD:"⚠ 提交后将无法修改预测。",dup:"该UID已参与过活动，每个UID仅可参与1次。如果不是您本人提交的，请通过官方Discord工单联系我们。",busy:"当前参与人数较多，请稍后再试。",maybe:"您刚才的提交似乎已经成功，该UID已完成参与。",changed:"队伍名单已更新，请确认您的预测后重新提交。",loadFail:"无法加载活动设置，正在重试...",wait:"正在加载队伍名单...",doneB:"您已在此设备上参与过活动（UID {uid}）。每个UID仅可参与1次。",closedB:"预测已截止，感谢您的关注！",cfEdit:"修改",cfSend:"提交",rnd:"随机选择",rndD:"拿不定主意？先随机填满9个位置，再修改想换的即可。",saving:"保存中...",okNew:"您的预测已提交。",okUpd:"您的预测已更新。",fail:"保存失败，请稍后再试。",closed:"预测已截止。",soon:"即将开放参与。",closeAt:"预测截止",privacy:"您输入的UID和昵称仅用于发放本次活动奖励。",badge:"3ON3 FREESTYLE · 活动",hsub:"在首场比赛开始前，预测各赛区的前三名吧！",cta:"立即预测",close:"首场比赛开始时截止 · 日程另行通知",
+  fRegions:"赛区",fPicks:"预测位",fEntry:"参与次数",fFree:"奖励种类",rsub:"选择第1 · 2 · 3名",
+  howT:"参与<span>方式</span>",howD:"参与1次，预测3个赛区、9个位置。",
+  r1b:"预测领奖台",r1p:"一次性选择亚洲 · 欧洲 · 北美的第1 · 2 · 3名。",
+  r2b:"冠军全中",r2p:"猜中全部3个赛区的冠军，即可获得25,000金币。",
+  r3b:"领奖台全中",r3p:"按顺序猜中全部3个赛区的第1 · 2 · 3名，即可获得100点数。",
+  r4b:"每个UID限1次",r4p:"每个UID仅可提交1次，提交后无法修改。首场比赛开始时预测截止。",
+  hot:"最高奖励",
+  entT:"我的<span>预测</span>",entD:"输入UID和游戏内昵称，并填满所有领奖台。",
+  uid:"UID",nick:"游戏内昵称",submit:"提交预测",note:"每个UID仅可参与1次，提交后无法修改。<br>活动公布后创建的账号可以参与，但不在奖励发放范围内。",
+  prT:"<span>奖励</span>",prD:"奖励将在比赛结束后通过游戏内邮件发放。<br>活动公布后创建的账号可以参与，但不在奖励发放范围内。<br>同时达成两项条件时，两项奖励都会发放。UID或游戏内昵称有误时，可能无法发放奖励。",rulesT:"活动注意事项",rulesB:"<li>如确认存在使用他人UID、多账号参与等不正当参与行为，将不予发放奖励。</li><li>是否猜中以比赛官方最终结果为准。</li><li>如因有队伍无法参赛而调整对阵，已提交的预测仍然有效，仅按最终结果判定。</li><li>根据运营情况，活动内容可能变更或提前结束。</li><li>奖励不可转让，也不可兑换现金。</li>",
+  p1b:"冠军全中",p1p:"猜中全部3个赛区的冠军",p1v:"25,000金币",
+  p2b:"领奖台全中",p2p:"按顺序猜中全部3个赛区的第1 · 2 · 3名",p2v:"100点数",
+  tkT:"预测已保存！",tkOk:"关闭",slot:"队伍",tbaT:"待公布",choose:"选择",
+  e1:"请正确输入11位UID（仅限数字）。",uidN:"UID为11位数字，当前输入了{n}位。",uidX:"请仅输入数字。",uidOk:"✓ 11位",e2:"请输入游戏内昵称。",e3:"请填满全部9个位置。",e4:"同一赛区内同一支队伍只能选择1次。",
+  foot:"3on3 FreeStyle 锦标赛 · 领奖台预测<br>无需购买即可参与 · 每个UID限1次"}
 };
 let L="en";
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slotName=i=>"Team "+String.fromCharCode(65+i);
+const rname=r=>T[L]["rg"+r.name[0]+r.name.slice(1).toLowerCase()]||r.name;
 function teamOpts(r){const list=TEAMS[r].length?TEAMS[r]:Array.from({length:SLOTS},(_,i)=>`${T[L].slot} ${String.fromCharCode(65+i)}`);return list}
 function buildRegions(){
  const box=document.getElementById("regions"),saved=(()=>{try{const o=JSON.parse(localStorage.getItem("ptp")||"{}");return o.picks||{}}catch(e){return {}}})();
@@ -328,7 +348,7 @@ function buildRegions(){
   const opts=teamOpts(r.id);
   const sel=(k)=>`<div class="pk"><span class="pkl"></span><select data-k="${r.id}-${k}"><option value="">${T[L].choose}</option>${opts.map((t,i)=>`<option value="${esc(TEAMS[r.id].length?t:slotName(i))}">${esc(t)}</option>`).join("")}</select></div>`;
   el.innerHTML=`<img class="mascot" src="img/players/${r.img[1]}.webp" alt="">
-   <div class="rh"><div><div class="rn">${r.name}</div><div class="rsub">${T[L].rsub}</div></div></div><span class="done" id="d-${r.id}">0/3</span>
+   <div class="rh"><div><div class="rn">${rname(r)}</div><div class="rsub">${T[L].rsub}</div></div></div><span class="done" id="d-${r.id}">0/3</span>
    <div class="podium">
     <div class="pd s"><div class="m">2</div>${sel(2)}</div>
     <div class="pd g"><div class="m">1</div>${sel(1)}</div>
@@ -350,6 +370,7 @@ function refresh(){
 function setLang(l){
  L=l;document.documentElement.lang=l;
  document.querySelectorAll("[data-t]").forEach(e=>{const v=T[l][e.dataset.t];if(v!==undefined)e.innerHTML=v});
+ document.getElementById("uid").placeholder=T[l].ph;document.title=T[l].docT;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
  document.getElementById("hotcard").dataset.hot=T[l].hot;
  showClose();paintState();uidHint();
@@ -358,7 +379,7 @@ function setLang(l){
 }
 // 언어 버튼: 화면을 바꾸고 주소의 ?lang= 도 같은 언어로(공지 홈과 같은 kr·en·jp). 새로 고침·링크 공유 때 고른 언어 유지
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);scrollTo(0,0);
- try{const u=new URL(location.href);u.searchParams.set("lang",{ko:"kr",en:"en",ja:"jp"}[b.dataset.l]);u.hash="";history.replaceState(null,"",u.pathname+u.search)}catch(e){}});
+ try{const u=new URL(location.href);u.searchParams.set("lang",{ko:"kr",en:"en",ja:"jp",zh:"zh"}[b.dataset.l]);u.hash="";history.replaceState(null,"",u.pathname+u.search)}catch(e){}});
 document.getElementById("go").onclick=()=>{
  const err=document.getElementById("err"),uid=document.getElementById("uid").value.trim(),nick=document.getElementById("nick").value.trim();
  const picks={};let n=0;document.querySelectorAll("#regions select").forEach(s=>{picks[s.dataset.k]=s.value;if(s.value!=="")n++});
@@ -382,7 +403,7 @@ document.getElementById("go").onclick=()=>{
 let PENDING=null;
 function fillTicket(uid,nick,picks){
  document.getElementById("tid").textContent=`UID ${uid} · ${nick}`;
- document.getElementById("trows").innerHTML=REGIONS.map(r=>`<div class="trow"><b>${r.name}</b>${[1,2,3].map(k=>`<span>${k}. ${esc(labelOf(r.id,picks[r.id+"-"+k]))}</span>`).join("")}</div>`).join("");
+ document.getElementById("trows").innerHTML=REGIONS.map(r=>`<div class="trow"><b>${rname(r)}</b>${[1,2,3].map(k=>`<span>${k}. ${esc(labelOf(r.id,picks[r.id+"-"+k]))}</span>`).join("")}</div>`).join("");
 }
 document.getElementById("tedit").onclick=()=>document.getElementById("modal").classList.remove("on");
 document.getElementById("tsend").onclick=()=>{
@@ -426,7 +447,7 @@ function paintState(){
  if(soon){er.textContent=T[L].soon;SOONMSG=true}else if(LOADFAIL){er.textContent=T[L].loadFail;SOONMSG=true}else if(SOONMSG){er.textContent="";SOONMSG=false}
 }
 function showClose(){const c=document.querySelector('[data-t="close"]');if(!c||!DEADLINE)return;
- const d=new Date(DEADLINE);c.textContent=`${T[L].closeAt} · `+d.toLocaleString({en:"en-US",ko:"ko-KR",ja:"ja-JP"}[L],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"})}
+ const d=new Date(DEADLINE);c.textContent=`${T[L].closeAt} · `+d.toLocaleString({en:"en-US",ko:"ko-KR",ja:"ja-JP",zh:"zh-CN"}[L],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"})}
 function loadConfig(tries){
  tries=tries===undefined?2:tries;
  const done=()=>{READY=true;paintState()};if(!API)return done();
@@ -455,8 +476,8 @@ if(location.hash){history.replaceState(null,"",location.pathname+location.search
 // 예전 저장값(UID·닉네임) 지우기·만료, 첫 화면을 그리기 전에
 try{const o=JSON.parse(localStorage.getItem("ptp")||"{}");if(o.exp&&Date.now()>o.exp)localStorage.removeItem("ptp");else if(o.uid||o.nick){localStorage.setItem("ptp",JSON.stringify({done:1,tail:String(o.uid||"").slice(-4),picks:o.picks||{},exp:Date.now()+30*864e5}))}}catch(e){}
 // 처음 언어: 주소 ?lang= (공지 홈은 kr·en·jp 로 보낸다) → 없으면 브라우저 언어 → 영어
-(()=>{const m={kr:"ko",ko:"ko",en:"en",jp:"ja",ja:"ja"};let q="";try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase()}catch(e){}
- const n=(navigator.language||"en").toLowerCase();setLang(m[q]||(n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":"en"))})();
+(()=>{const m={kr:"ko",ko:"ko",en:"en",jp:"ja",ja:"ja",zh:"zh",cn:"zh"};let q="";try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase()}catch(e){}
+ const n=(navigator.language||"en").toLowerCase();setLang(m[q]||(n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":n.startsWith("zh")?"zh":"en"))})();
 loadConfig();
 </script>
 </body></html>
