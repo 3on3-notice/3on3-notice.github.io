@@ -356,7 +356,9 @@ function setLang(l){
  const keep={};document.querySelectorAll("#regions select").forEach(s=>keep[s.dataset.k]=s.value);
  buildRegions();document.querySelectorAll("#regions select").forEach(s=>{if(keep[s.dataset.k])s.value=keep[s.dataset.k]});refresh();
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);scrollTo(0,0)});
+// 언어 버튼: 화면을 바꾸고 주소의 ?lang= 도 같은 언어로(공지 홈과 같은 kr·en·jp). 새로 고침·링크 공유 때 고른 언어 유지
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);scrollTo(0,0);
+ try{const u=new URL(location.href);u.searchParams.set("lang",{ko:"kr",en:"en",ja:"jp"}[b.dataset.l]);u.hash="";history.replaceState(null,"",u.pathname+u.search)}catch(e){}});
 document.getElementById("go").onclick=()=>{
  const err=document.getElementById("err"),uid=document.getElementById("uid").value.trim(),nick=document.getElementById("nick").value.trim();
  const picks={};let n=0;document.querySelectorAll("#regions select").forEach(s=>{picks[s.dataset.k]=s.value;if(s.value!=="")n++});
