@@ -449,10 +449,12 @@ document.getElementById("tclose").onclick=()=>document.getElementById("modal").c
 const sp=document.getElementById("sparks"),cols=["#ffc83d","#ff2e4d","#2e8bff","#ffffff","#8a5cff"];
 for(let i=0;i<34;i++){const s=document.createElement("i");s.className="spark";s.style.left=Math.random()*100+"%";s.style.background=cols[i%cols.length];s.style.animationDuration=(5+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*10)+"s";sp.appendChild(s)}
 // 링크로 들어와도 맨 위에서 시작
-if(location.hash){history.replaceState(null,"",location.pathname)}scrollTo(0,0);
+if(location.hash){history.replaceState(null,"",location.pathname+location.search)}scrollTo(0,0);
 // 예전 저장값(UID·닉네임) 지우기·만료, 첫 화면을 그리기 전에
 try{const o=JSON.parse(localStorage.getItem("ptp")||"{}");if(o.exp&&Date.now()>o.exp)localStorage.removeItem("ptp");else if(o.uid||o.nick){localStorage.setItem("ptp",JSON.stringify({done:1,tail:String(o.uid||"").slice(-4),picks:o.picks||{},exp:Date.now()+30*864e5}))}}catch(e){}
-setLang("en");
+// 처음 언어: 주소 ?lang= (공지 홈은 kr·en·jp 로 보낸다) → 없으면 브라우저 언어 → 영어
+(()=>{const m={kr:"ko",ko:"ko",en:"en",jp:"ja",ja:"ja"};let q="";try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase()}catch(e){}
+ const n=(navigator.language||"en").toLowerCase();setLang(m[q]||(n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":"en"))})();
 loadConfig();
 </script>
 </body></html>
