@@ -14,7 +14,7 @@ window.NOTICE = {
     left: "남음", ended: "종료", d: "일", h: "시간", m: "분",
     foot: "앞으로도 이용자분들께서 불편을 겪지 않도록 최선을 다하겠습니다. 감사합니다.",
     issuesEmpty: "현재 확인된 이슈가 없습니다.", st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료", notice: "공지", delivered: "지급 완료" }, added: "추가", dl: { found: "확인", fixed: "수정" },
-    issues: [{ id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
+    issues: [{ id: "ps-dlc-purchase-issue" }, { id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
     cards: [
       { sec: "event", tag: "event", hl: true, title: "10주년 주간 이벤트 (로그인 · 접속 유지)", img: "img/banner/1202-weekly-event-thumb.jpg?v=3", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "3on3 프리스타일 10주년 기념 주간 이벤트! 로그인하고 게임에 접속해 있으면 10주년 기념 버프볼과 다양한 성장 아이템을 획득하실 수 있습니다!",
@@ -58,7 +58,7 @@ window.NOTICE = {
     secs: { issues: "Post-Maintenance Updates", event: "Events", shop: "Shop", system: "Systems", fix: "Bug Fixes & Improvements" },
     left: "left", ended: "Ended", d: "d", h: "h", m: "m", foot: "Thank you.",
     issuesEmpty: "There are no known issues at this time.", st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed", notice: "Notice", delivered: "Delivered" }, added: "Added", dl: { found: "Reported", fixed: "Fixed" },
-    issues: [{ id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
+    issues: [{ id: "ps-dlc-purchase-issue" }, { id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
     cards: [
       { sec: "event", tag: "event", hl: true, title: "10th Anniversary Weekly Event (Login & Stay Connected)", img: "img/banner/1202-weekly-event-thumb.jpg?v=3", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "A weekly event to celebrate the 10th Anniversary of 3on3 FreeStyle! Log in and stay connected to earn the 10th Anniversary Buff Ball and various growth items!",
@@ -102,7 +102,7 @@ window.NOTICE = {
     secs: { issues: "追加のお知らせ", event: "イベント", shop: "ショップ", system: "システム", fix: "バグ修正および機能改善" },
     left: "残り", ended: "終了", d: "日", h: "時間", m: "分", leftFirst: true, foot: "ありがとうございます。",
     issuesEmpty: "現在確認されている不具合はあり⁠ま⁠せ⁠ん⁠。", st: { checking: "確認中", planned: "修正予定", fixed: "修正済み", notice: "お知らせ", delivered: "配布済み" }, added: "追加", dl: { found: "確認", fixed: "修正" },
-    issues: [{ id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
+    issues: [{ id: "ps-dlc-purchase-issue" }, { id: "anniv-shop-entry-reward" }, { id: "steam-anniv-gift-dlc-delay" }, { id: "xbox-character-pack-dlc" }],
     cards: [
       { sec: "event", tag: "event", hl: true, title: "10周年 週間イベント（ロ⁠グ⁠イ⁠ン・接続維持）", img: "img/banner/1202-weekly-event-thumb.jpg?v=3", pop: "img/banner/1202-weekly-event-{L}.jpg",
         desc: "3on3 FreeStyle 10周年を記念した週間イベント！ログインしてゲームに接続しているだけで、10周年記念バフボールと様々な成長アイテムを獲得できます！",
