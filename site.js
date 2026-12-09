@@ -31,7 +31,8 @@ window.SITE = {
     // 11/18 사용자 지시: 11/18 업데이트 상세(공식 홈페이지 개발자 노트 6969)는 프리스타일 가이드가 아니라 공지 홈 바로가기에 연결. 화면에 '패치 노트'라는 말은 쓰지 않는다
     // 11/25 판을 올리며(12/1) 11/18 업데이트 상세는 past 로. 11/25 는 공식 홈페이지 상세 글이 없어 11/25 업데이트 영상을 건다
     // 12/2 승부예측 담당 대화 요청: 대진표 공개·접수 시작(open:true) 때 live 로 올린다. 그 전엔 off. 마감 12/5 18:00 KST 뒤 내릴지 사용자에게 묻는다
-    { id: "predict-1202", kind: "event", path: "/predict/", date: "2026-12-02", state: "live", color: "#F2B705", art: "/predict/img/crew.webp",
+    // 12/9: 승부예측 12/5 마감 → off
+    { id: "predict-1202", kind: "event", path: "/predict/", date: "2026-12-02", state: "off", color: "#F2B705", art: "/predict/img/crew.webp",
       kr: { title: "12월 챔피언십 승부예측", desc: "3지역 우승팀을 맞혀 보세요 · 12/5(토) 18:00 KST 마감" },
       en: { title: "Pick the Podium", desc: "Pick the top 3 teams in all 3 regions · Closes Dec 5, 01:00 PST" },
       jp: { title: "チャンピオンシップ 予想イベント", desc: "3地域の上位チームを予想しよう · 12/5(土) 18:00 JST 締切" } },
@@ -46,6 +47,11 @@ window.SITE = {
       jp: { title: "11/25 アップデート動画", desc: "JOY と見る 11/25 アップデート" } },
     { id: "update-1118", kind: "notice", path: "https://3on3.fsgames.com/newNews/devnote/6969/view", art: "/img/banner/1118-p8-giant-g-{L}.jpg", date: "2026-11-18", state: "off",
       kr: { title: "11/18 업데이트 상세 내용" }, en: { title: "Nov 18 Update Details" }, jp: { title: "11/18 アップデート詳細" } },
+    // 12/9 사용자 OK: 12월 밸런스 패치 가이드 연결(12/2 '아직 연결하지 마' 해제)
+    { id: "balance", path: "/balance/", date: "2026-12-02", state: "live", color: "#2E6BFF", art: "/balance/img/bg_stadium.jpg",
+      kr: { title: "12월 밸런스 패치 가이드", desc: "플로터 · 경기 템포 · 3점슛이 어떻게, 왜 바뀌는지 한곳에서" },
+      en: { title: "December Balance Update Guide", desc: "What changes for Floaters, game tempo and 3-point shots, and why" },
+      jp: { title: "12月バランス調整ガイド", desc: "フローター・試合のテンポ・3点シュートの変更点とその理由" } },
     { id: "freestyle", path: "/freestyle/", date: "2026-11-18", state: "live", color: "#6E3BF2", art: "/img/links/freestyle-guide.jpg",
       kr: { title: "프리스타일 가이드", desc: "새로워진 프리스타일 — 구매 · 사이클 · 강화와 모션 변경 전 · 후 영상" },
       en: { title: "Freestyle Guide", desc: "The renewed Freestyle — buying, cycles, enhancement and before/after motion videos" },
