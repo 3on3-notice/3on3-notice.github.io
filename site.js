@@ -37,7 +37,12 @@ window.SITE = {
       en: { title: "Pick the Podium", desc: "Pick the top 3 teams in all 3 regions · Closes Dec 5, 01:00 PST" },
       jp: { title: "チャンピオンシップ 予想イベント", desc: "3地域の上位チームを予想しよう · 12/5(土) 18:00 JST 締切" } },
     // 12/2: 공식 홈페이지 개발자 노트에 12/2 글이 없어 12/2 업데이트 영상을 건다. 11/25 영상은 off
-    { id: "video-1202", kind: "video", yt: "7gamz_RwPbo", date: "2026-12-02", state: "live",
+    // 12/9: 공식 홈페이지 개발자 노트에 12/9 글이 없어 12/9 업데이트 영상을 건다. 12/2 영상은 off
+    { id: "video-1209", kind: "video", yt: "rT1o5kQ7anM", date: "2026-12-09", state: "live",
+      kr: { title: "12/9 업데이트 영상", desc: "JOY 와 함께 보는 12/9 초월 8성 리우 업데이트" },
+      en: { title: "Dec 9 Update Video", desc: "JOY walks through the Dec 9 P8 Liu update" },
+      jp: { title: "12/9 アップデート動⁠画", desc: "JOY と見る 12/9 超越8星リウ アップデート" } },
+    { id: "video-1202", kind: "video", yt: "7gamz_RwPbo", date: "2026-12-02", state: "off",
       kr: { title: "12/2 업데이트 영상", desc: "JOY 와 함께 보는 12/2 10주년 업데이트" },
       en: { title: "Dec 2 Update Video", desc: "JOY walks through the Dec 2 10th Anniversary update" },
       jp: { title: "12/2 アップデート動⁠画", desc: "JOY と見る 12/2 10周年アップデート" } },
