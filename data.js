@@ -43,6 +43,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "일부 상품 판매 종료",
         desc: "12/9 정기 점검 이후 아래 상품의 판매가 종료되었습니다. 이미 구매하신 상품은 그대로 이용하실 수 있습니다.",
         items: [{ t: "마이 빅3 팩" }, { t: "마이 빅5 팩" }, { t: "로코 초월 팩" }] },
+      { sec: "fix", tag: "change", title: "선택형 스킬 변경 기능 개선",
+        desc: "금주 패치로 선택형 스킬 변경 방식이 개선되었습니다.",
+        chg: [{ k: "선택형 스킬 변경", from: "변경 시 레벨 초기화", to: "추가 스킬볼 소모 없이 기존 성장도 유지" }] },
       { sec: "fix",
         list: ["스탯 페이지 개선", "성장 랭킹 상한 상세 안내 추가", "커스텀 모드 마이너 오류 수정", "10주년 기념샵 이벤트 페이지 날짜 오류 수정"] }
     ]
@@ -82,6 +85,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "End of Sale for Some Products",
         desc: "The products below are no longer available after the Dec 9th maintenance. Products you have already purchased will remain available.",
         items: [{ t: "My Big 3 Pack" }, { t: "My Big 5 Pack" }, { t: "Loco Intensive Pack" }] },
+      { sec: "fix", tag: "change", title: "Selectable Skill Change Improvement",
+        desc: "With this week's update, changing Selectable Skills has been improved.",
+        chg: [{ k: "Changing a Selectable Skill", from: "Level reset", to: "Keeps existing progress, no additional Skill Balls required" }] },
       { sec: "fix",
         list: ["Improved the Stats page", "Added detailed info on the Growth Ranking cap", "Fixed minor issues in Custom Mode", "Fixed the date error on the 10th Anniversary Shop event page"] }
     ]
@@ -121,6 +127,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "一部商品の販売終了",
         desc: "12月9日(水)の定期メンテナンス以降、以下の商品の販売を終了いたしました。すでにご購入いただいた商品は、引き続きご利用いただけます。",
         items: [{ t: "マイビッグ3パック" }, { t: "マイビッグ5パック" }, { t: "ロコ超越パック" }] },
+      { sec: "fix", tag: "change", title: "選択型スキル変更機能の改善",
+        desc: "今週のアップデートにより、選択型スキルの変更方法が改善されました。",
+        chg: [{ k: "選択型スキル変更", from: "変更時にレベルが初⁠期⁠化", to: "追加のスキルボール消費なしで、こ⁠れ⁠ま⁠での成⁠長⁠度を維持" }] },
       { sec: "fix",
         list: ["ステータスページを改善", "成長ランキング上限の詳細案内を追加", "カスタムモードの軽微なバグを修正", "10周年記念ショップのイベントページの日付のバグを修正"] }
     ]
