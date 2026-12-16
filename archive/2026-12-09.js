@@ -14,7 +14,7 @@ window.NOTICE = {
     left: "남음", ended: "종료", d: "일", h: "시간", m: "분",
     foot: "앞으로도 이용자분들께서 불편을 겪지 않도록 최선을 다하겠습니다. 감사합니다.",
     issuesEmpty: "현재 확인된 이슈가 없습니다.", st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료", notice: "공지", delivered: "지급 완료" }, added: "추가", dl: { found: "확인", fixed: "수정" },
-    issues: [{ id: "autumn-bp-end-badge" }],
+    issues: [{ id: "game-crash-fix-1210" }, { id: "autumn-bp-end-badge" }],
     cards: [
       { sec: "event", tag: "new", hl: true, title: "초월 8성 리우 업데이트", img: "img/banner/1209-p8-liu-char.jpg", pop: "img/banner/1209-p8-liu-{L}.jpg",
         desc: "새로운 8성 초월 캐릭터가 등장합니다! 더욱 강해진 스킬과 이펙트로 무장한 리우를 8성 초월과 함께 만나보세요!" },
@@ -43,6 +43,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "일부 상품 판매 종료",
         desc: "12/9 정기 점검 이후 아래 상품의 판매가 종료되었습니다. 이미 구매하신 상품은 그대로 이용하실 수 있습니다.",
         items: [{ t: "마이 빅3 팩" }, { t: "마이 빅5 팩" }, { t: "로코 초월 팩" }] },
+      { sec: "fix", tag: "change", title: "선택형 스킬 변경 기능 개선",
+        desc: "금주 패치로 선택형 스킬 변경 방식이 개선되었습니다.",
+        chg: [{ k: "선택형 스킬 변경", from: "변경 시 레벨 초기화", to: "추가 스킬볼 소모 없이 기존 성장도 유지" }] },
       { sec: "fix",
         list: ["스탯 페이지 개선", "성장 랭킹 상한 상세 안내 추가", "커스텀 모드 마이너 오류 수정", "10주년 기념샵 이벤트 페이지 날짜 오류 수정"] }
     ]
@@ -53,7 +56,7 @@ window.NOTICE = {
     secs: { issues: "Post-Maintenance Updates", event: "Events", mode: "Modes", shop: "Shop", fix: "Bug Fixes & Improvements" },
     left: "left", ended: "Ended", d: "d", h: "h", m: "m", foot: "Thank you.",
     issuesEmpty: "There are no known issues at this time.", st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed", notice: "Notice", delivered: "Delivered" }, added: "Added", dl: { found: "Reported", fixed: "Fixed" },
-    issues: [{ id: "autumn-bp-end-badge" }],
+    issues: [{ id: "game-crash-fix-1210" }, { id: "autumn-bp-end-badge" }],
     cards: [
       { sec: "event", tag: "new", hl: true, title: "Intensive P8 Liu Update", img: "img/banner/1209-p8-liu-char.jpg", pop: "img/banner/1209-p8-liu-{L}.jpg",
         desc: "A new P8 Intensive character has arrived! Meet Liu with P8 Intensive, featuring enhanced skills and upgraded effects!" },
@@ -82,6 +85,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "End of Sale for Some Products",
         desc: "The products below are no longer available after the Dec 9th maintenance. Products you have already purchased will remain available.",
         items: [{ t: "My Big 3 Pack" }, { t: "My Big 5 Pack" }, { t: "Loco Intensive Pack" }] },
+      { sec: "fix", tag: "change", title: "Selectable Skill Change Improvement",
+        desc: "With this week's update, changing Selectable Skills has been improved.",
+        chg: [{ k: "Changing a Selectable Skill", from: "Level reset", to: "Keeps existing progress, no additional Skill Balls required" }] },
       { sec: "fix",
         list: ["Improved the Stats page", "Added detailed info on the Growth Ranking cap", "Fixed minor issues in Custom Mode", "Fixed the date error on the 10th Anniversary Shop event page"] }
     ]
@@ -92,7 +98,7 @@ window.NOTICE = {
     secs: { issues: "追加のお知らせ", event: "イベント", mode: "モード", shop: "ショップ", fix: "バグ修正および機能改善" },
     left: "残り", ended: "終了", d: "日", h: "時間", m: "分", leftFirst: true, foot: "ありがとうございます。",
     issuesEmpty: "現在確認されている不具合はあり⁠ま⁠せ⁠ん⁠。", st: { checking: "確認中", planned: "修正予定", fixed: "修正済み", notice: "お知らせ", delivered: "配布済み" }, added: "追加", dl: { found: "確認", fixed: "修正" },
-    issues: [{ id: "autumn-bp-end-badge" }],
+    issues: [{ id: "game-crash-fix-1210" }, { id: "autumn-bp-end-badge" }],
     cards: [
       { sec: "event", tag: "new", hl: true, title: "超越8星リウ ア⁠ッ⁠プ⁠デ⁠ー⁠ト", img: "img/banner/1209-p8-liu-char.jpg", pop: "img/banner/1209-p8-liu-{L}.jpg",
         desc: "新たな8星超越キャラクター登場！さらに強力になったスキルとエフェクトをまとったリウを8星超越でチ⁠ェ⁠ッ⁠ク⁠し⁠よ⁠う！" },
@@ -121,6 +127,9 @@ window.NOTICE = {
       { sec: "shop", tag: "end", title: "一部商品の販売終了",
         desc: "12月9日(水)の定期メンテナンス以降、以下の商品の販売を終了いたしました。すでにご購入いただいた商品は、引き続きご利用いただけます。",
         items: [{ t: "マイビッグ3パック" }, { t: "マイビッグ5パック" }, { t: "ロコ超越パック" }] },
+      { sec: "fix", tag: "change", title: "選択型スキル変更機能の改善",
+        desc: "今週のアップデートにより、選択型スキルの変更方法が改善されました。",
+        chg: [{ k: "選択型スキル変更", from: "変更時にレベルが初⁠期⁠化", to: "追加のスキルボール消費なしで、こ⁠れ⁠ま⁠での成⁠長⁠度を維持" }] },
       { sec: "fix",
         list: ["ステータスページを改善", "成長ランキング上限の詳細案内を追加", "カスタムモードの軽微なバグを修正", "10周年記念ショップのイベントページの日付のバグを修正"] }
     ]
