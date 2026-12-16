@@ -52,6 +52,10 @@ window.SITE = {
       jp: { title: "11/25 アップデート動画", desc: "JOY と見る 11/25 アップデート" } },
     { id: "update-1118", kind: "notice", path: "https://3on3.fsgames.com/newNews/devnote/6969/view", art: "/img/banner/1118-p8-giant-g-{L}.jpg", date: "2026-11-18", state: "off",
       kr: { title: "11/18 업데이트 상세 내용" }, en: { title: "Nov 18 Update Details" }, jp: { title: "11/18 アップデート詳細" } },
+    { id: "gameplay", path: "/gameplay/", date: "2026-12-16", state: "live", color: "#7B3FF2", art: "/gameplay/img/bg_stadium.jpg",
+      kr: { title: "플레이 환경 개선 가이드", desc: "스탯 조정 · 적용 수정 · 유저 어시스트를 한곳에서" },
+      en: { title: "Gameplay Improvements Guide", desc: "Stat changes, refinements and the new player assist in one place" },
+      jp: { title: "プレイ環境改善ガイド", desc: "ステータス調整・仕様改善・ユーザーアシストをまとめて確認" } },
     // 12/9 사용자 OK: 12월 밸런스 패치 가이드 연결(12/2 '아직 연결하지 마' 해제)
     { id: "balance", path: "/balance/", date: "2026-12-02", state: "live", color: "#2E6BFF", art: "/balance/img/bg_stadium.jpg",
       kr: { title: "12월 밸런스 패치 가이드", desc: "플로터 · 경기 템포 · 3점슛이 어떻게, 왜 바뀌는지 한곳에서" },
