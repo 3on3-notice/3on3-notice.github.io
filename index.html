@@ -107,6 +107,8 @@ html:lang(ja) .hero h1 b{display:inline-block}   /* 일본어는 'メンテナ�
 .hl-no span{font-size:15px;font-weight:800;color:var(--or)}
 .hl-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 .hl-grid.solo{grid-template-columns:minmax(0,1fr)}
+.hl-grid:has(.hl-big + .hl-big){grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}   /* 큰 칸 2개: 같은 너비로 나란히, 목록은 아래 전체 너비 */
+.hl-grid:has(.hl-big + .hl-big) .hl-gs{grid-column:1/-1}
 .hl-big{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;overflow:hidden;border:1px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#1A1A1A) 0%,#161616 78%);padding:18px 20px;text-decoration:none;color:#fff;transition:transform .15s}
 .hl-big:hover{transform:translateY(-3px)}
 .hl-big img{position:absolute;left:8%;top:12px;width:84%;height:64%;object-fit:contain}
@@ -314,7 +316,7 @@ html.lb-on{overflow:hidden}
   .mp-r p{font-size:15.5px}
   .hl{padding:16px}
   .hl-no b{font-size:28px}
-  .hl-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hl-grid,.hl-grid:has(.hl-big + .hl-big){grid-template-columns:minmax(0,1fr);gap:18px}
   .hl-big{min-height:230px}
   .hl-g a{font-size:14.5px;width:100%}
   .hl-g li{flex:1 1 100%}

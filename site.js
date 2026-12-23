@@ -39,7 +39,12 @@ window.SITE = {
     // 12/2: 공식 홈페이지 개발자 노트에 12/2 글이 없어 12/2 업데이트 영상을 건다. 11/25 영상은 off
     // 12/9: 공식 홈페이지 개발자 노트에 12/9 글이 없어 12/9 업데이트 영상을 건다. 12/2 영상은 off
     // 12/16: 12/16 업데이트 영상을 건다. 12/9 영상은 off
-    { id: "video-1216", kind: "video", yt: "Y-fptf3tNIo", date: "2026-12-16", state: "live",
+    // 12/23: 나샤 공개 영상을 건다. 12/16 영상은 off. 12/23 업데이트 영상이 나오면 이 자리를 바꾼다
+    { id: "video-1223-nasha", kind: "video", yt: "K-XjsfeOFKU", date: "2026-12-23", state: "live",
+      kr: { title: "나샤 공개 영상", desc: "두 얼굴의 듀얼 포지션, 신규 캐릭터 나샤를 영상으로 만나보세요" },
+      en: { title: "Nasha Trailer", desc: "Meet Nasha, the new dual-position character who plays PG and SG" },
+      jp: { title: "ナシャ 紹介映像", desc: "2つの顔を持つデュアルポジション、新キャラクター ナシャを映像でチェック" } },
+    { id: "video-1216", kind: "video", yt: "Y-fptf3tNIo", date: "2026-12-16", state: "off",
       kr: { title: "12/16 업데이트 영상", desc: "JOY 와 함께 보는 12/16 NEW 겨울 리그 업데이트" },
       en: { title: "Dec 16 Update Video", desc: "JOY walks through the Dec 16 NEW Winter League update" },
       jp: { title: "12/16 アップデート動⁠画", desc: "JOY と見る 12/16 NEW冬リーグ アップデート" } },
@@ -78,9 +83,9 @@ window.SITE = {
     // 접수 마감 11/13 23:59 PST 지나 past 로 내림(11/17)
     { id: "court-summit-2026", kind: "notice", path: "https://3on3.fsgames.com/newNews/event/6953/view", art: "/img/links/court-summit-2026-{L}.jpg", date: "2026-11-04", state: "off",
       kr: { title: "코트 서밋 2026 사전 질문" }, en: { title: "Court Summit 2026 Questions" }, jp: { title: "コートサミット2026 事前質問" } },
-    { id: "pet", path: "/pet/", date: "2026-10-28", state: "live", color: "#FF6A1A", art: "/pet/pet_art.png",
-      kr: { title: "펫 가이드", desc: "새로워진 펫 시스템 — 위치 · 능력 · 입양 · 조합을 한 곳에서" },
-      en: { title: "Pet Guide", desc: "The renewed Pet System — where to find pets, abilities, adoption and combination" },
-      jp: { title: "ペットガイド", desc: "改編されたペットシステム — 場所・能力・養子縁組・合成をまとめて確認" } }
+    { id: "pet", path: "/pet/", date: "2026-12-23", state: "live", color: "#FF6A1A", art: "/pet/pet_art.png",
+      kr: { title: "펫 가이드", desc: "더 강해진 서브 능력, 입양에서 만나는 플래티넘 펫, 신규 뱀 펫 2종까지 한곳에서" },
+      en: { title: "Pet Guide", desc: "Stronger Sub Abilities, Platinum pets from adoption and 2 new snake pets, all in one place" },
+      jp: { title: "ペットガイド", desc: "強くなったサブ能力、ガチャで出会えるプラチナペット、新ヘビペット2種をまとめて確認" } }
   ]
 };
