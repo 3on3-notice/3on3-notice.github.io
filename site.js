@@ -39,8 +39,12 @@ window.SITE = {
     // 12/2: 공식 홈페이지 개발자 노트에 12/2 글이 없어 12/2 업데이트 영상을 건다. 11/25 영상은 off
     // 12/9: 공식 홈페이지 개발자 노트에 12/9 글이 없어 12/9 업데이트 영상을 건다. 12/2 영상은 off
     // 12/16: 12/16 업데이트 영상을 건다. 12/9 영상은 off
-    // 12/23: 나샤 공개 영상을 건다. 12/16 영상은 off. 12/23 업데이트 영상이 나오면 이 자리를 바꾼다
-    { id: "video-1223-nasha", kind: "video", yt: "K-XjsfeOFKU", date: "2026-12-23", state: "live",
+    // 12/23: 업데이트 영상으로 교체. 나샤 공개 영상은 off
+    { id: "video-1223", kind: "video", yt: "zGW1Z-zJ4eY", date: "2026-12-23", state: "live",
+      kr: { title: "12/23 업데이트 영상", desc: "ACE 와 함께 보는 12/23 신규 캐릭터 나샤 업데이트" },
+      en: { title: "Dec 23 Update Video", desc: "ACE walks through the Dec 23 new character Nasha update" },
+      jp: { title: "12/23 アップデート動⁠画", desc: "ACE と見る 12/23 新キャラクター ナシャ アップデート" } },
+    { id: "video-1223-nasha", kind: "video", yt: "K-XjsfeOFKU", date: "2026-12-23", state: "off",
       kr: { title: "나샤 공개 영상", desc: "두 얼굴의 듀얼 포지션, 신규 캐릭터 나샤를 영상으로 만나보세요" },
       en: { title: "Nasha Trailer", desc: "Meet Nasha, the new dual-position character who plays PG and SG" },
       jp: { title: "ナシャ 紹介映像", desc: "2つの顔を持つデュアルポジション、新キャラクター ナシャを映像でチェック" } },
