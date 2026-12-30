@@ -14,7 +14,7 @@ window.NOTICE = {
     left: "남음", ended: "종료", d: "일", h: "시간", m: "분",
     foot: "앞으로도 이용자분들께서 불편을 겪지 않도록 최선을 다하겠습니다. 감사합니다.",
     issuesEmpty: "현재 확인된 이슈가 없습니다.", st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료", notice: "공지", delivered: "지급 완료" }, added: "추가", dl: { found: "확인", fixed: "수정" },
-    issues: [],
+    issues: [{ id: "nasha-halo-preview-tree" }, { id: "nadia-title-mission" }],
     cards: [
       { sec: "character", tag: "new", hl: true, title: "신규 캐릭터 나샤", img: "img/banner/1223-nasha-char.jpg", pop: "img/banner/1223-nasha-{L}.jpg",
         desc: "두 얼굴의 뱀, 나샤가 등장했습니다! 한 캐릭터로 PG와 SG 두 포지션을 골라 쓸 수 있으며, 포지션마다 스킬과 특성이 완전히 다릅니다.",
@@ -87,7 +87,7 @@ window.NOTICE = {
     secs: { issues: "Post-Maintenance Updates", character: "Characters", event: "Events", shop: "Shop", system: "System", fix: "Bug Fixes & Improvements" },
     left: "left", ended: "Ended", d: "d", h: "h", m: "m", foot: "Thank you.",
     issuesEmpty: "There are no known issues at this time.", st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed", notice: "Notice", delivered: "Delivered" }, added: "Added", dl: { found: "Reported", fixed: "Fixed" },
-    issues: [],
+    issues: [{ id: "nasha-halo-preview-tree" }, { id: "nadia-title-mission" }],
     cards: [
       { sec: "character", tag: "new", hl: true, title: "New Character Update: Nasha", img: "img/banner/1223-nasha-char.jpg", pop: "img/banner/1223-nasha-{L}.jpg",
         desc: "Nasha, the two-faced serpent, has arrived! Choose between PG and SG with a single character. Each position has a completely different skill set and traits.",
@@ -161,7 +161,7 @@ window.NOTICE = {
     left: "残り", ended: "終了", d: "日", h: "時間", m: "分",
     foot: "今後とも快適にプレイしていただけるよう努めてまいります。ありがとうございます。",
     issuesEmpty: "現在確認されている不具合はありません。", st: { checking: "確認中", planned: "修正予定", fixed: "修正完了", notice: "お知らせ", delivered: "配布済み" }, added: "追加", dl: { found: "確認", fixed: "修正" },
-    issues: [],
+    issues: [{ id: "nasha-halo-preview-tree" }, { id: "nadia-title-mission" }],
     cards: [
       { sec: "character", tag: "new", hl: true, title: "新キャラクター ナシャ", img: "img/banner/1223-nasha-char.jpg", pop: "img/banner/1223-nasha-{L}.jpg",
         desc: "二つの顔を持つ蛇、ナシャが登場！1人のキャラクターでPGとSGの2つのポジションを選んで使えます。ポジションごとにスキルと特性がまったく異なります。",
