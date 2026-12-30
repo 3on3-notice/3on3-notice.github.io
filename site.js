@@ -40,7 +40,12 @@ window.SITE = {
     // 12/9: 공식 홈페이지 개발자 노트에 12/9 글이 없어 12/9 업데이트 영상을 건다. 12/2 영상은 off
     // 12/16: 12/16 업데이트 영상을 건다. 12/9 영상은 off
     // 12/23: 업데이트 영상으로 교체. 나샤 공개 영상은 off
-    { id: "video-1223", kind: "video", yt: "zGW1Z-zJ4eY", date: "2026-12-23", state: "live",
+    // 12/30: 12/30 업데이트 영상을 건다. 12/23 영상은 off
+    { id: "video-1230", kind: "video", yt: "o0jY8Mdwe-A", date: "2026-12-30", state: "live",
+      kr: { title: "12/30 업데이트 영상", desc: "ACE 와 함께 보는 12/30 바스키 아이코닉 업데이트" },
+      en: { title: "Dec 30 Update Video", desc: "ACE walks through the Dec 30 Basky Iconic update" },
+      jp: { title: "12/30 アップデート動⁠画", desc: "ACE と見る 12/30 バスキー アイコニック アップデート" } },
+    { id: "video-1223", kind: "video", yt: "zGW1Z-zJ4eY", date: "2026-12-23", state: "off",
       kr: { title: "12/23 업데이트 영상", desc: "ACE 와 함께 보는 12/23 신규 캐릭터 나샤 업데이트" },
       en: { title: "Dec 23 Update Video", desc: "ACE walks through the Dec 23 new character Nasha update" },
       jp: { title: "12/23 アップデート動⁠画", desc: "ACE と見る 12/23 新キャラクター ナシャ アップデート" } },
@@ -87,9 +92,9 @@ window.SITE = {
     // 접수 마감 11/13 23:59 PST 지나 past 로 내림(11/17)
     { id: "court-summit-2026", kind: "notice", path: "https://3on3.fsgames.com/newNews/event/6953/view", art: "/img/links/court-summit-2026-{L}.jpg", date: "2026-11-04", state: "off",
       kr: { title: "코트 서밋 2026 사전 질문" }, en: { title: "Court Summit 2026 Questions" }, jp: { title: "コートサミット2026 事前質問" } },
-    { id: "pet", path: "/pet/", date: "2026-12-23", state: "live", color: "#FF6A1A", art: "/pet/pet_art.png",
-      kr: { title: "펫 가이드", desc: "더 강해진 서브 능력, 입양에서 만나는 플래티넘 펫, 신규 뱀 펫 2종까지 한곳에서" },
-      en: { title: "Pet Guide", desc: "Stronger Sub Abilities, Platinum pets from adoption and 2 new snake pets, all in one place" },
-      jp: { title: "ペットガイド", desc: "強くなったサブ能力、ガチャで出会えるプラチナペット、新ヘビペット2種をまとめて確認" } }
+    { id: "pet", path: "/pet/", date: "2026-12-30", state: "live", color: "#FF6A1A", art: "/pet/pet_art.png",
+      kr: { title: "펫 가이드", desc: "새로 추가된 서브 능력 재설정, 비용과 방법까지 한곳에서" },
+      en: { title: "Pet Guide", desc: "The new Sub Ability Reroll: costs, conditions and how it works, all in one place" },
+      jp: { title: "ペットガイド", desc: "新しく追加されたサブ能力の再設定、費用と方法をまとめて確認" } }
   ]
 };
